@@ -1,0 +1,17 @@
+{
+  "name": "일간 통상뉴스 통합 대시보드",
+  "short_name": "통상뉴스",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f2f5f9",
+  "theme_color": "#163a5f",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
