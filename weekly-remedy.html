@@ -235,7 +235,7 @@ function renderAiSummary() {
   }
   const listHtml = AI_SUMMARY.map((p, i) => `
     <div class="summary-item">
-      <div class="st">${i + 1}. ${esc(p.title)}</div>
+      <div class="st">${i + 1}. ${esc(String(p.title || '').replace(/^\s*\d+\.\s*/, ''))}</div>
       <p>${esc(p.body)}</p>
     </div>`).join('');
   box.innerHTML = `
