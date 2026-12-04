@@ -1,0 +1,19 @@
+{
+  "updatedAt": "2026-12-04 16:41",
+  "portalFile": "wto_portal_scrapping_2026-11-24.xlsx",
+  "portalDate": "2026-11-24",
+  "portalTotal": 1245,
+  "portalSheetCounts": {
+    "AD investigations": 133,
+    "CVD investigations": 13,
+    "AD measures": 1047,
+    "CVD measures": 52
+  },
+  "semiannualFile": "Semiannual_report_2026-11-24.xlsx",
+  "semiannualDate": "2026-11-24",
+  "semiannualTotal": 892,
+  "semiannualSheetCounts": {
+    "AD semiannual report": 464,
+    "CVD semiannual report": 428
+  }
+}

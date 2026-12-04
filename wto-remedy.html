@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WTO 무역구제 대시보드 (Portal &amp; Semiannual Report)</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --ad-inv: #2563eb;
+      --cvd-inv: #7c3aed;
+      --ad-mea: #0d9488;
+      --cvd-mea: #d97706;
+      --danger: #dc2626;
+      --success: #059669;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Header & Top Navigation */
+    .topbar {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 16px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.2);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+    .brand p {
+      margin: 0;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    /* Main Two Tabs */
+    .main-tabs {
+      display: flex;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 6px;
+    }
+    .main-tab-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.85);
+      padding: 10px 22px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.18s ease;
+    }
+    .main-tab-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+    }
+    .main-tab-btn.active {
+      background: #ffffff;
+      color: #1e3a8a;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+    .tab-badge {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      font-weight: 600;
+    }
+    .main-tab-btn.active .tab-badge {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .container {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-subtitle {
+      font-size: 12px;
+      color: var(--text-light);
+      margin: 2px 0 0;
+    }
+
+    /* Filter Bar */
+    .filter-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .file-picker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .file-picker label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .field label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    select, input[type="text"] {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    select:focus, input[type="text"]:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    /* Pill buttons for sheet types */
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill-btn {
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--text-muted);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pill-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .pill-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn {
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .btn:hover { background: var(--surface-alt); border-color: #94a3b8; }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-sm { padding: 4px 10px; font-size: 12px; }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      border-top: 3px solid var(--primary);
+    }
+    .kpi-card.c-ad-inv { border-top-color: var(--ad-inv); }
+    .kpi-card.c-cvd-inv { border-top-color: var(--cvd-inv); }
+    .kpi-card.c-ad-mea { border-top-color: var(--ad-mea); }
+    .kpi-card.c-cvd-mea { border-top-color: var(--cvd-mea); }
+    .kpi-card.c-slate { border-top-color: #475569; }
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-light);
+    }
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--text);
+      letter-spacing: -0.5px;
+    }
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--text-light);
+      margin-top: 2px;
+    }
+
+    /* Overview Charts Layout */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 1024px) {
+      .overview-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Interactive Bar Chart */
+    .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 155px 1fr 48px;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.14s;
+    }
+    .bar-row:hover { background: var(--primary-soft); }
+    .bar-row.selected {
+      background: #dbeafe;
+      outline: 1.5px solid var(--primary);
+    }
+    .bar-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bar-track {
+      height: 18px;
+      background: #f1f5f9;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+    }
+    .bar-seg {
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+    .seg-ad-inv { background: var(--ad-inv); }
+    .seg-cvd-inv { background: var(--cvd-inv); }
+    .seg-ad-mea { background: var(--ad-mea); }
+    .seg-cvd-mea { background: var(--cvd-mea); }
+    .seg-single { background: linear-gradient(90deg, #2563eb, #3b82f6); }
+    .seg-teal { background: linear-gradient(90deg, #0d9488, #14b8a6); }
+    .bar-count {
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: right;
+      color: var(--text-muted);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* Country x Product Matrix */
+    .matrix-wrap {
+      overflow-x: auto;
+    }
+    table.matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    table.matrix-table th, table.matrix-table td {
+      border: 1px solid var(--border);
+      padding: 7px 8px;
+      text-align: center;
+    }
+    table.matrix-table th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    table.matrix-table th.row-hdr {
+      text-align: left;
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: var(--surface-alt);
+      min-width: 145px;
+      cursor: pointer;
+    }
+    table.matrix-table th.row-hdr:hover {
+      background: #dbeafe;
+      color: var(--primary);
+    }
+    table.matrix-table td.m-cell {
+      cursor: pointer;
+      font-weight: 700;
+      transition: transform 0.1s, outline 0.1s;
+    }
+    table.matrix-table td.m-cell:hover {
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
+    }
+    table.matrix-table td.m-cell.active-cell {
+      outline: 2.5px solid #1e3a8a;
+      outline-offset: -2px;
+    }
+    table.matrix-table td.m-zero {
+      color: #cbd5e1;
+      font-weight: 400;
+      cursor: default;
+    }
+    table.matrix-table td.m-total {
+      background: #f8fafc;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+    }
+    table.matrix-table td.m-total:hover { background: #dbeafe; }
+
+    /* Active Drilldown Chips */
+    .active-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .chip button {
+      border: none;
+      background: transparent;
+      color: #1e40af;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    /* Data Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    table.data-table th {
+      background: #f8fafc;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+    }
+    table.data-table th:hover { background: #eff6ff; color: var(--primary); }
+    table.data-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    table.data-table tbody tr:hover { background: #f8fafc; }
+
+    /* Badges & Link Buttons */
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .b-ad-inv { background: #dbeafe; color: #1d4ed8; }
+    .b-cvd-inv { background: #ede9fe; color: #6d28d9; }
+    .b-ad-mea { background: #ccfbf1; color: #0f766e; }
+    .b-cvd-mea { background: #fef3c7; color: #b45309; }
+    .b-active { background: #dcfce7; color: #15803d; }
+    .b-ended { background: #f1f5f9; color: #64748b; }
+    .b-nil { background: #f1f5f9; color: #94a3b8; font-weight: 600; }
+
+    .wto-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 12px;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .wto-link:hover {
+      background: #1d4ed8;
+      color: #fff;
+      border-color: #1d4ed8;
+    }
+
+    .product-cell {
+      max-width: 340px;
+      word-break: break-word;
+    }
+    .cat-tag {
+      display: inline-block;
+      font-size: 11px;
+      color: #334155;
+      background: #f1f5f9;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Pagination */
+    .table-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .pager {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Toggle switch for chart view */
+    .sub-tabs {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 8px;
+      gap: 4px;
+    }
+    .sub-tab {
+      border: none;
+      background: transparent;
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .sub-tab.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 22px 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 165px 1fr;
+      gap: 10px 14px;
+      font-size: 13px;
+      margin-top: 14px;
+    }
+    .modal-key {
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .modal-val {
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-light);
+      font-size: 13.5px;
+    }
+    .hint {
+      font-size: 11.5px;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">W</div>
+      <div>
+        <h1>WTO 무역구제 대시보드</h1>
+        <p>국가·품목별 규제 현황 개요 및 상세 조회 / Semiannual Report 링크</p>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <a href="./index.html" style="text-decoration:none;background:rgba(255,255,255,0.16);color:#fff;padding:8px 13px;border-radius:9px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(255,255,255,0.22);" title="통합 포탈 초화면으로 이동">🏠 홈</a>
+      <a href="./authority-remedy.html" style="text-decoration:none;background:rgba(255,255,255,0.12);color:#fff;padding:8px 13px;border-radius:9px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(255,255,255,0.18);" title="조사기관 무역구제 정보로 이동">🏛️ 조사기관</a>
+      <nav class="main-tabs" role="tablist">
+      <button class="main-tab-btn active" id="tabBtnPortal" onclick="switchMainTab('portal')">
+        <span>📊 포탈_스크래핑</span>
+        <span class="tab-badge" id="portalTabCount">-</span>
+      </button>
+      <button class="main-tab-btn" id="tabBtnSemiannual" onclick="switchMainTab('semiannual')">
+        <span>📄 세미애뉴얼 리포트</span>
+        <span class="tab-badge" id="semiTabCount">-</span>
+      </button>
+    </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: 포탈_스크래핑 ==================== -->
+    <section id="panelPortal" class="tab-panel active">
+      <!-- File & Filter Card -->
+      <div class="card">
+        <div class="filter-top-row">
+          <div class="file-picker">
+            <label for="portalFileSelect">📁 데이터 파일:</label>
+            <select id="portalFileSelect" style="width:auto; min-width:280px;"></select>
+            <button class="btn" onclick="reloadAll()">🔄 새로고침</button>
+          </div>
+          <div class="pill-group" id="portalSheetPills">
+            <button class="pill-btn active" data-sheet="ALL">전체</button>
+            <button class="pill-btn" data-sheet="AD investigations">AD 조사</button>
+            <button class="pill-btn" data-sheet="CVD investigations">CVD 조사</button>
+            <button class="pill-btn" data-sheet="AD measures">AD 조치</button>
+            <button class="pill-btn" data-sheet="CVD measures">CVD 조치</button>
+          </div>
+        </div>
+
+        <div class="filter-grid">
+          <div class="field">
+            <label for="fReporting">규제국 (Reporting Member)</label>
+            <select id="fReporting"><option value="">전체 국가</option></select>
+          </div>
+          <div class="field">
+            <label for="fExporter">대상국/수출국 (Exporter)</label>
+            <select id="fExporter"><option value="">전체 대상국</option></select>
+          </div>
+          <div class="field">
+            <label for="fCategory">품목 분류 (Product Category)</label>
+            <select id="fCategory"><option value="">전체 품목</option></select>
+          </div>
+          <div class="field">
+            <label for="fYear">연도 (개시/발효)</label>
+            <select id="fYear"><option value="">전체 연도</option></select>
+          </div>
+          <div class="field">
+            <label for="fSearch">제품명 / ID 검색</label>
+            <input type="text" id="fSearch" placeholder="예: hot rolled, coil, pipe, stainless..." />
+          </div>
+          <div class="field" style="flex-direction:row; gap:8px;">
+            <button class="btn" style="flex:1; justify-content:center;" onclick="resetPortalFilters()">✕ 필터 초기화</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid" id="portalKpis"></div>
+
+      <!-- Overview Charts Row -->
+      <div class="overview-grid">
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">🌍 국가별 규제 현황 (Top 12)</h2>
+              <p class="card-subtitle">항목을 클릭하면 아래 상세 테이블이 해당 국가로 자동 필터링됩니다.</p>
+            </div>
+            <div class="sub-tabs">
+              <button class="sub-tab active" id="btnRankReporting" onclick="setCountryRankMode('reporting')">규제국 기준</button>
+              <button class="sub-tab" id="btnRankExporter" onclick="setCountryRankMode('exporter')">대상국(수출국) 기준</button>
+            </div>
+          </div>
+          <div class="legend" style="margin-bottom:10px;">
+            <span class="legend-item"><span class="legend-dot seg-ad-inv"></span>AD 조사</span>
+            <span class="legend-item"><span class="legend-dot seg-cvd-inv"></span>CVD 조사</span>
+            <span class="legend-item"><span class="legend-dot seg-ad-mea"></span>AD 조치</span>
+            <span class="legend-item"><span class="legend-dot seg-cvd-mea"></span>CVD 조치</span>
+          </div>
+          <div class="bar-list" id="countryBarChart"></div>
+        </div>
+
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">📦 품목별 규제 현황</h2>
+              <p class="card-subtitle">품목을 클릭하면 아래 상세 테이블에 해당 품목의 규제 내역이 나열됩니다.</p>
+            </div>
+            <span class="hint">클릭하여 상세 조회</span>
+          </div>
+          <div class="bar-list" id="productBarChart"></div>
+        </div>
+      </div>
+
+      <!-- Country x Product Matrix -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">🔎 규제국 × 품목별 규제 개요 매트릭스 (Top 12 규제국)</h2>
+            <p class="card-subtitle">어느 국가가 어떤 품목에 얼마나 규제를 하는지 한눈에 확인하고, 숫자 셀을 클릭해 아래 상세 내역을 확인하세요.</p>
+          </div>
+          <span class="hint">셀 또는 국가명 클릭 → 하단 상세 테이블 이동</span>
+        </div>
+        <div class="matrix-wrap" id="countryProductMatrix"></div>
+      </div>
+
+      <!-- Detailed Table -->
+      <div class="card" id="portalDetailSection">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">📋 상세 규제 내역 (<span id="portalFilteredCount">0</span>건)</h2>
+            <p class="card-subtitle">헤더를 클릭해 정렬하거나, WTO 링크 버튼으로 원문 페이지를 바로 열 수 있습니다.</p>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <select id="portalPageSize" style="width:auto;" onchange="portalState.page=1; renderPortalTable();">
+              <option value="50">50건씩 보기</option>
+              <option value="100">100건씩 보기</option>
+              <option value="500">500건씩 보기</option>
+              <option value="99999">전체 보기</option>
+            </select>
+            <button class="btn btn-primary" onclick="exportPortalCSV()">⬇ CSV 다운로드</button>
+          </div>
+        </div>
+
+        <div class="active-chips" id="portalActiveChips"></div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th onclick="sortPortal('sheetLabel')">구분 ⇅</th>
+                <th onclick="sortPortal('reportingMember')">규제국 ⇅</th>
+                <th onclick="sortPortal('exporter')">대상국(수출국) ⇅</th>
+                <th onclick="sortPortal('productCategory')">품목 분류 ⇅</th>
+                <th onclick="sortPortal('subjectProduct')">대상 제품 (Subject product) ⇅</th>
+                <th onclick="sortPortal('primaryDate')">개시/발효일 ⇅</th>
+                <th onclick="sortPortal('status')">상태 ⇅</th>
+                <th>관세율 / 마진</th>
+                <th>WTO 포탈 링크</th>
+                <th>상세</th>
+              </tr>
+            </thead>
+            <tbody id="portalTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="table-footer">
+          <div id="portalPageInfo"></div>
+          <div class="pager" id="portalPager"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 세미애뉴얼 리포트 ==================== -->
+    <section id="panelSemiannual" class="tab-panel">
+      <div class="card">
+        <div class="filter-top-row">
+          <div class="file-picker">
+            <label for="semiFileSelect">📁 리포트 파일:</label>
+            <select id="semiFileSelect" style="width:auto; min-width:280px;"></select>
+            <button class="btn" onclick="reloadAll()">🔄 새로고침</button>
+          </div>
+          <div class="pill-group" id="semiTypePills">
+            <button class="pill-btn active" data-type="ALL">전체</button>
+            <button class="pill-btn" data-type="AD">AD Semiannual Report</button>
+            <button class="pill-btn" data-type="CVD">CVD Semiannual Report</button>
+          </div>
+        </div>
+
+        <div class="filter-grid">
+          <div class="field">
+            <label for="sMember">보고국 (Reporting member)</label>
+            <select id="sMember"><option value="">전체 국가</option></select>
+          </div>
+          <div class="field">
+            <label for="sPeriod">보고기간 (Report Period)</label>
+            <select id="sPeriod"><option value="">전체 기간</option></select>
+          </div>
+          <div class="field">
+            <label for="sSearch">문서번호 / 국가 검색</label>
+            <input type="text" id="sSearch" placeholder="예: G/ADP/N/, Korea, India..." />
+          </div>
+          <div class="field">
+            <label>&nbsp;</label>
+            <label style="display:flex; align-items:center; gap:7px; padding:7px 10px; border:1px solid var(--border-strong); border-radius:8px; cursor:pointer; background:#fff; font-weight:600; font-size:12.5px;">
+              <input type="checkbox" id="sHideNil" />
+              <span>Report is NIL 제외 (링크 있는 문서만)</span>
+            </label>
+          </div>
+          <div class="field">
+            <label>&nbsp;</label>
+            <button class="btn" style="justify-content:center;" onclick="resetSemiFilters()">✕ 필터 초기화</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid" id="semiKpis"></div>
+
+      <!-- Overview Charts -->
+      <div class="overview-grid">
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">🌍 국가별 리포트 제출 현황 (Top 12)</h2>
+              <p class="card-subtitle">국가를 클릭하면 아래 테이블에 해당 국가의 리포트 링크가 표시됩니다.</p>
+            </div>
+            <span class="hint">클릭하여 필터</span>
+          </div>
+          <div class="bar-list" id="semiCountryChart"></div>
+        </div>
+
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">📅 보고기간별 리포트 현황 (최근 12개 기간)</h2>
+              <p class="card-subtitle">보고기간을 클릭하면 해당 기간의 제출 리포트만 필터링됩니다.</p>
+            </div>
+            <span class="hint">클릭하여 필터</span>
+          </div>
+          <div class="bar-list" id="semiPeriodChart"></div>
+        </div>
+      </div>
+
+      <!-- Semiannual Link Table -->
+      <div class="card" id="semiDetailSection">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">🔗 세미애뉴얼 리포트 링크 목록 (<span id="semiFilteredCount">0</span>건)</h2>
+            <p class="card-subtitle">문서번호 링크 버튼을 클릭하면 WTO 공식 문서 페이지로 바로 이동합니다.</p>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <select id="semiPageSize" style="width:auto;" onchange="semiState.page=1; renderSemiTable();">
+              <option value="50">50건씩 보기</option>
+              <option value="100">100건씩 보기</option>
+              <option value="500">500건씩 보기</option>
+              <option value="99999">전체 보기</option>
+            </select>
+            <button class="btn btn-primary" onclick="exportSemiCSV()">⬇ CSV 다운로드</button>
+          </div>
+        </div>
+
+        <div class="active-chips" id="semiActiveChips"></div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th onclick="sortSemi('reportType')">구분 ⇅</th>
+                <th onclick="sortSemi('reportingMember')">보고국 (Reporting member) ⇅</th>
+                <th onclick="sortSemi('reportPeriod')">보고기간 (Report Period) ⇅</th>
+                <th onclick="sortSemi('reportDate')">보고일자 (Report date) ⇅</th>
+                <th onclick="sortSemi('documentSymbol')">세미애뉴얼 리포트 문서 링크 ⇅</th>
+              </tr>
+            </thead>
+            <tbody id="semiTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="table-footer">
+          <div id="semiPageInfo"></div>
+          <div class="pager" id="semiPager"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Detail Modal -->
+  <div class="modal-backdrop" id="detailModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:12px;">
+        <h3 style="margin:0; font-size:16px;" id="modalTitle">상세 정보</h3>
+        <button class="btn btn-sm" onclick="closeModal()">✕ 닫기</button>
+      </div>
+      <div class="modal-grid" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== STATE ====================
+    const portalState = {
+      records: [],
+      filtered: [],
+      sheet: 'ALL',
+      reporting: '',
+      exporter: '',
+      category: '',
+      year: '',
+      search: '',
+      rankMode: 'reporting',
+      sortKey: 'primaryDate',
+      sortDir: 'desc',
+      page: 1,
+    };
+
+    const semiState = {
+      records: [],
+      filtered: [],
+      type: 'ALL',
+      member: '',
+      period: '',
+      search: '',
+      hideNil: false,
+      sortKey: 'reportDate',
+      sortDir: 'desc',
+      page: 1,
+    };
+
+    // ==================== HELPERS ====================
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function switchMainTab(tab) {
+      document.getElementById('tabBtnPortal').classList.toggle('active', tab === 'portal');
+      document.getElementById('tabBtnSemiannual').classList.toggle('active', tab === 'semiannual');
+      document.getElementById('panelPortal').classList.toggle('active', tab === 'portal');
+      document.getElementById('panelSemiannual').classList.toggle('active', tab === 'semiannual');
+    }
+
+    function populateSelect(el, items, defaultLabel, currentVal) {
+      const opts = [`<option value="">${esc(defaultLabel)}</option>`];
+      items.forEach(v => {
+        const sel = v === currentVal ? ' selected' : '';
+        opts.push(`<option value="${esc(v)}"${sel}>${esc(v)}</option>`);
+      });
+      el.innerHTML = opts.join('');
+    }
+
+    function downloadCSV(filename, headers, rows) {
+      const csvLines = [headers.map(h => `"${String(h).replace(/"/g, '""')}"`).join(',')];
+      rows.forEach(r => {
+        csvLines.push(r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','));
+      });
+      const blob = new Blob(['\uFEFF' + csvLines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // ==================== FILE LOADING (STATIC GITHUB PAGES) ====================
+    async function initFiles() {
+      const bust = '?v=' + Date.now();
+      const metaRes = await fetch('./data/wto_meta.json' + bust);
+      const meta = await metaRes.json();
+
+      const pSel = document.getElementById('portalFileSelect');
+      pSel.innerHTML = `<option value="${esc(meta.portalFile)}">${esc(meta.portalFile)} (기준일: ${esc(meta.portalDate)})</option>`;
+
+      const sSel = document.getElementById('semiFileSelect');
+      sSel.innerHTML = `<option value="${esc(meta.semiannualFile)}">${esc(meta.semiannualFile)} (기준일: ${esc(meta.semiannualDate)})</option>`;
+
+      await Promise.all([
+        loadPortalData(meta.portalFile),
+        loadSemiData(meta.semiannualFile),
+      ]);
+    }
+
+    async function loadPortalData(filename) {
+      const res = await fetch('./data/wto_portal.json?v=' + Date.now());
+      const data = await res.json();
+      if (data.error) { alert(data.error); return; }
+      portalState.records = data.records || [];
+      document.getElementById('portalTabCount').textContent = portalState.records.length.toLocaleString();
+
+      const reportings = [...new Set(portalState.records.map(r => r.reportingMember).filter(Boolean))].sort();
+      const exporters = [...new Set(portalState.records.map(r => r.exporter).filter(Boolean))].sort();
+      const categories = [...new Set(portalState.records.map(r => r.productCategory).filter(Boolean))].sort();
+      const years = [...new Set(portalState.records.map(r => r.year).filter(Boolean))].sort().reverse();
+
+      populateSelect(document.getElementById('fReporting'), reportings, '전체 규제국', portalState.reporting);
+      populateSelect(document.getElementById('fExporter'), exporters, '전체 대상국', portalState.exporter);
+      populateSelect(document.getElementById('fCategory'), categories, '전체 품목 분류', portalState.category);
+      populateSelect(document.getElementById('fYear'), years, '전체 연도', portalState.year);
+
+      portalState.page = 1;
+      applyPortalFilters();
+    }
+
+    async function loadSemiData(filename) {
+      const res = await fetch('./data/wto_semiannual.json?v=' + Date.now());
+      const data = await res.json();
+      if (data.error) { alert(data.error); return; }
+      semiState.records = data.records || [];
+      document.getElementById('semiTabCount').textContent = semiState.records.length.toLocaleString();
+
+      const members = [...new Set(semiState.records.map(r => r.reportingMember).filter(Boolean))].sort();
+      const periods = [...new Set(semiState.records.map(r => r.reportPeriod).filter(Boolean))].sort().reverse();
+
+      populateSelect(document.getElementById('sMember'), members, '전체 보고국', semiState.member);
+      populateSelect(document.getElementById('sPeriod'), periods, '전체 보고기간', semiState.period);
+
+      semiState.page = 1;
+      applySemiFilters();
+    }
+
+    async function reloadAll() {
+      await initFiles();
+    }
+
+    // ==================== PORTAL LOGIC ====================
+    function applyPortalFilters() {
+      const q = portalState.search.trim().toLowerCase();
+      portalState.filtered = portalState.records.filter(r => {
+        if (portalState.sheet !== 'ALL' && r.sheet !== portalState.sheet) return false;
+        if (portalState.reporting && r.reportingMember !== portalState.reporting) return false;
+        if (portalState.exporter && r.exporter !== portalState.exporter) return false;
+        if (portalState.category && r.productCategory !== portalState.category) return false;
+        if (portalState.year && r.year !== portalState.year) return false;
+        if (q) {
+          const hay = `${r.subjectProduct} ${r.idNumber} ${r.reportingMember} ${r.exporter} ${r.productCategory}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      portalState.page = 1;
+      renderPortalAll();
+    }
+
+    function resetPortalFilters() {
+      portalState.sheet = 'ALL';
+      portalState.reporting = '';
+      portalState.exporter = '';
+      portalState.category = '';
+      portalState.year = '';
+      portalState.search = '';
+      document.getElementById('fReporting').value = '';
+      document.getElementById('fExporter').value = '';
+      document.getElementById('fCategory').value = '';
+      document.getElementById('fYear').value = '';
+      document.getElementById('fSearch').value = '';
+      document.querySelectorAll('#portalSheetPills .pill-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.sheet === 'ALL');
+      });
+      applyPortalFilters();
+    }
+
+    function setCountryRankMode(mode) {
+      portalState.rankMode = mode;
+      document.getElementById('btnRankReporting').classList.toggle('active', mode === 'reporting');
+      document.getElementById('btnRankExporter').classList.toggle('active', mode === 'exporter');
+      renderCountryBarChart();
+    }
+
+    function drillPortal({ reporting, exporter, category, scroll = true }) {
+      if (reporting !== undefined) {
+        portalState.reporting = (portalState.reporting === reporting && category === undefined) ? '' : reporting;
+        document.getElementById('fReporting').value = portalState.reporting;
+      }
+      if (exporter !== undefined) {
+        portalState.exporter = (portalState.exporter === exporter) ? '' : exporter;
+        document.getElementById('fExporter').value = portalState.exporter;
+      }
+      if (category !== undefined) {
+        portalState.category = (portalState.category === category && reporting === undefined) ? '' : category;
+        document.getElementById('fCategory').value = portalState.category;
+      }
+      applyPortalFilters();
+      if (scroll) {
+        document.getElementById('portalDetailSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function drillMatrixCell(reporting, category) {
+      const same = portalState.reporting === reporting && portalState.category === category;
+      portalState.reporting = same ? '' : reporting;
+      portalState.category = same ? '' : category;
+      document.getElementById('fReporting').value = portalState.reporting;
+      document.getElementById('fCategory').value = portalState.category;
+      applyPortalFilters();
+      document.getElementById('portalDetailSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderPortalAll() {
+      renderPortalKpis();
+      renderCountryBarChart();
+      renderProductBarChart();
+      renderCountryProductMatrix();
+      renderPortalChips();
+      renderPortalTable();
+    }
+
+    function renderPortalKpis() {
+      const rows = portalState.filtered;
+      const adInv = rows.filter(r => r.sheet === 'AD investigations').length;
+      const cvdInv = rows.filter(r => r.sheet === 'CVD investigations').length;
+      const adMea = rows.filter(r => r.sheet === 'AD measures').length;
+      const cvdMea = rows.filter(r => r.sheet === 'CVD measures').length;
+      const nRep = new Set(rows.map(r => r.reportingMember).filter(Boolean)).size;
+      const nExp = new Set(rows.map(r => r.exporter).filter(Boolean)).size;
+
+      document.getElementById('portalKpis').innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">전체 규제 건수</div>
+          <div class="kpi-value">${rows.length.toLocaleString()}</div>
+          <div class="kpi-sub">현재 필터 기준</div>
+        </div>
+        <div class="kpi-card c-ad-inv">
+          <div class="kpi-label">AD 조사 (반덤핑)</div>
+          <div class="kpi-value">${adInv.toLocaleString()}</div>
+          <div class="kpi-sub">Investigations</div>
+        </div>
+        <div class="kpi-card c-cvd-inv">
+          <div class="kpi-label">CVD 조사 (상계관세)</div>
+          <div class="kpi-value">${cvdInv.toLocaleString()}</div>
+          <div class="kpi-sub">Investigations</div>
+        </div>
+        <div class="kpi-card c-ad-mea">
+          <div class="kpi-label">AD 조치 (반덤핑)</div>
+          <div class="kpi-value">${adMea.toLocaleString()}</div>
+          <div class="kpi-sub">Measures</div>
+        </div>
+        <div class="kpi-card c-cvd-mea">
+          <div class="kpi-label">CVD 조치 (상계관세)</div>
+          <div class="kpi-value">${cvdMea.toLocaleString()}</div>
+          <div class="kpi-sub">Measures</div>
+        </div>
+        <div class="kpi-card c-slate">
+          <div class="kpi-label">규제국 / 대상국</div>
+          <div class="kpi-value">${nRep} / ${nExp}</div>
+          <div class="kpi-sub">Reporting / Exporter</div>
+        </div>
+      `;
+    }
+
+    function renderCountryBarChart() {
+      const key = portalState.rankMode === 'reporting' ? 'reportingMember' : 'exporter';
+      const selectedVal = portalState.rankMode === 'reporting' ? portalState.reporting : portalState.exporter;
+      const counts = new Map();
+
+      portalState.filtered.forEach(r => {
+        const k = r[key] || '(미상)';
+        if (!counts.has(k)) counts.set(k, { total: 0, adInv: 0, cvdInv: 0, adMea: 0, cvdMea: 0 });
+        const o = counts.get(k);
+        o.total++;
+        if (r.sheet === 'AD investigations') o.adInv++;
+        else if (r.sheet === 'CVD investigations') o.cvdInv++;
+        else if (r.sheet === 'AD measures') o.adMea++;
+        else if (r.sheet === 'CVD measures') o.cvdMea++;
+      });
+
+      const sorted = [...counts.entries()].sort((a, b) => b[1].total - a[1].total).slice(0, 12);
+      const maxVal = sorted[0]?.[1].total || 1;
+      const el = document.getElementById('countryBarChart');
+
+      if (!sorted.length) {
+        el.innerHTML = '<div class="empty-state">조건에 해당하는 데이터가 없습니다.</div>';
+        return;
+      }
+
+      el.innerHTML = sorted.map(([name, c]) => {
+        const p1 = (c.adInv / maxVal) * 100;
+        const p2 = (c.cvdInv / maxVal) * 100;
+        const p3 = (c.adMea / maxVal) * 100;
+        const p4 = (c.cvdMea / maxVal) * 100;
+        const sel = selectedVal === name ? ' selected' : '';
+        const clickFn = portalState.rankMode === 'reporting'
+          ? `drillPortal({reporting: ${JSON.stringify(name)}})`
+          : `drillPortal({exporter: ${JSON.stringify(name)}})`;
+        return `
+          <div class="bar-row${sel}" onclick='${clickFn}' title="${esc(name)}: 총 ${c.total}건 (AD조사 ${c.adInv}, CVD조사 ${c.cvdInv}, AD조치 ${c.adMea}, CVD조치 ${c.cvdMea})">
+            <div class="bar-label">${esc(name)}</div>
+            <div class="bar-track">
+              <div class="bar-seg seg-ad-inv" style="width:${p1}%"></div>
+              <div class="bar-seg seg-cvd-inv" style="width:${p2}%"></div>
+              <div class="bar-seg seg-ad-mea" style="width:${p3}%"></div>
+              <div class="bar-seg seg-cvd-mea" style="width:${p4}%"></div>
+            </div>
+            <div class="bar-count">${c.total}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderProductBarChart() {
+      const counts = new Map();
+      portalState.filtered.forEach(r => {
+        const k = r.productCategory || '기타';
+        counts.set(k, (counts.get(k) || 0) + 1);
+      });
+      const sorted = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12);
+      const maxVal = sorted[0]?.[1] || 1;
+      const el = document.getElementById('productBarChart');
+
+      if (!sorted.length) {
+        el.innerHTML = '<div class="empty-state">조건에 해당하는 데이터가 없습니다.</div>';
+        return;
+      }
+
+      el.innerHTML = sorted.map(([cat, cnt]) => {
+        const pct = (cnt / maxVal) * 100;
+        const sel = portalState.category === cat ? ' selected' : '';
+        return `
+          <div class="bar-row${sel}" onclick='drillPortal({category: ${JSON.stringify(cat)}})' title="${esc(cat)}: ${cnt}건">
+            <div class="bar-label">${esc(cat)}</div>
+            <div class="bar-track">
+              <div class="bar-seg seg-single" style="width:${pct}%"></div>
+            </div>
+            <div class="bar-count">${cnt}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCountryProductMatrix() {
+      const rows = portalState.filtered;
+      const el = document.getElementById('countryProductMatrix');
+      if (!rows.length) {
+        el.innerHTML = '<div class="empty-state">표시할 데이터가 없습니다.</div>';
+        return;
+      }
+
+      const countryTotals = new Map();
+      const catTotals = new Map();
+      const cellMap = new Map();
+
+      rows.forEach(r => {
+        const c = r.reportingMember || '(미상)';
+        const p = r.productCategory || '기타';
+        countryTotals.set(c, (countryTotals.get(c) || 0) + 1);
+        catTotals.set(p, (catTotals.get(p) || 0) + 1);
+        const key = `${c}|||${p}`;
+        cellMap.set(key, (cellMap.get(key) || 0) + 1);
+      });
+
+      const topCountries = [...countryTotals.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12).map(x => x[0]);
+      const topCats = [...catTotals.entries()].sort((a, b) => b[1] - a[1]).slice(0, 9).map(x => x[0]);
+
+      let maxCell = 1;
+      topCountries.forEach(c => topCats.forEach(p => {
+        const v = cellMap.get(`${c}|||${p}`) || 0;
+        if (v > maxCell) maxCell = v;
+      }));
+
+      const shortCat = name => name.split(' (')[0];
+
+      let html = `<table class="matrix-table"><thead><tr><th class="row-hdr">규제국 \\ 품목</th>`;
+      topCats.forEach(p => { html += `<th title="${esc(p)}">${esc(shortCat(p))}</th>`; });
+      html += `<th>합계</th></tr></thead><tbody>`;
+
+      topCountries.forEach(c => {
+        html += `<tr><th class="row-hdr" onclick='drillPortal({reporting: ${JSON.stringify(c)}})' title="${esc(c)} 전체 보기">${esc(c)}</th>`;
+        topCats.forEach(p => {
+          const v = cellMap.get(`${c}|||${p}`) || 0;
+          if (!v) {
+            html += `<td class="m-zero">-</td>`;
+          } else {
+            const alpha = (0.1 + 0.65 * (v / maxCell)).toFixed(2);
+            const textColor = (v / maxCell) > 0.6 ? '#fff' : '#0f172a';
+            const active = (portalState.reporting === c && portalState.category === p) ? ' active-cell' : '';
+            html += `<td class="m-cell${active}" style="background:rgba(37,99,235,${alpha}); color:${textColor};" onclick='drillMatrixCell(${JSON.stringify(c)}, ${JSON.stringify(p)})' title="${esc(c)} × ${esc(p)}: ${v}건">${v}</td>`;
+          }
+        });
+        html += `<td class="m-total" onclick='drillPortal({reporting: ${JSON.stringify(c)}})'>${countryTotals.get(c)}</td></tr>`;
+      });
+
+      html += `</tbody></table>`;
+      el.innerHTML = html;
+    }
+
+    function renderPortalChips() {
+      const chips = [];
+      if (portalState.sheet !== 'ALL') chips.push({ label: `구분: ${portalState.sheet}`, clear: () => { portalState.sheet = 'ALL'; document.querySelectorAll('#portalSheetPills .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.sheet === 'ALL')); applyPortalFilters(); } });
+      if (portalState.reporting) chips.push({ label: `규제국: ${portalState.reporting}`, clear: () => { portalState.reporting = ''; document.getElementById('fReporting').value = ''; applyPortalFilters(); } });
+      if (portalState.exporter) chips.push({ label: `대상국: ${portalState.exporter}`, clear: () => { portalState.exporter = ''; document.getElementById('fExporter').value = ''; applyPortalFilters(); } });
+      if (portalState.category) chips.push({ label: `품목: ${portalState.category}`, clear: () => { portalState.category = ''; document.getElementById('fCategory').value = ''; applyPortalFilters(); } });
+      if (portalState.year) chips.push({ label: `연도: ${portalState.year}`, clear: () => { portalState.year = ''; document.getElementById('fYear').value = ''; applyPortalFilters(); } });
+      if (portalState.search) chips.push({ label: `검색: "${portalState.search}"`, clear: () => { portalState.search = ''; document.getElementById('fSearch').value = ''; applyPortalFilters(); } });
+
+      const el = document.getElementById('portalActiveChips');
+      el.innerHTML = '';
+      chips.forEach(ch => {
+        const span = document.createElement('span');
+        span.className = 'chip';
+        span.innerHTML = `${esc(ch.label)} <button type="button" title="해제">×</button>`;
+        span.querySelector('button').onclick = ch.clear;
+        el.appendChild(span);
+      });
+    }
+
+    function sortPortal(key) {
+      if (portalState.sortKey === key) {
+        portalState.sortDir = portalState.sortDir === 'asc' ? 'desc' : 'asc';
+      } else {
+        portalState.sortKey = key;
+        portalState.sortDir = key === 'primaryDate' ? 'desc' : 'asc';
+      }
+      renderPortalTable();
+    }
+
+    function renderPortalTable() {
+      const rows = [...portalState.filtered];
+      const { sortKey, sortDir } = portalState;
+      rows.sort((a, b) => {
+        const va = String(a[sortKey] || '');
+        const vb = String(b[sortKey] || '');
+        return sortDir === 'asc' ? va.localeCompare(vb) : vb.localeCompare(va);
+      });
+
+      document.getElementById('portalFilteredCount').textContent = rows.length.toLocaleString();
+      const pageSize = parseInt(document.getElementById('portalPageSize').value, 10) || 50;
+      const totalPages = Math.max(1, Math.ceil(rows.length / pageSize));
+      if (portalState.page > totalPages) portalState.page = totalPages;
+      const start = (portalState.page - 1) * pageSize;
+      const pageRows = rows.slice(start, start + pageSize);
+
+      const tbody = document.getElementById('portalTableBody');
+      if (!pageRows.length) {
+        tbody.innerHTML = `<tr><td colspan="10" class="empty-state">조건에 맞는 규제 내역이 없습니다.</td></tr>`;
+      } else {
+        tbody.innerHTML = pageRows.map((r, idx) => {
+          const badgeClass =
+            r.sheet === 'AD investigations' ? 'b-ad-inv' :
+            r.sheet === 'CVD investigations' ? 'b-cvd-inv' :
+            r.sheet === 'AD measures' ? 'b-ad-mea' : 'b-cvd-mea';
+          const statusClass = r.status.includes('진행중') || r.status.includes('발효중') ? 'b-active' : 'b-ended';
+          const linkHtml = r.link
+            ? `<a class="wto-link" href="${esc(r.link)}" target="_blank" rel="noopener noreferrer">🔗 ${esc(r.idNumber || '링크열기')}</a>`
+            : `<span style="color:var(--text-light)">${esc(r.idNumber || '-')}</span>`;
+          const globalIdx = start + idx;
+          return `
+            <tr>
+              <td><span class="badge ${badgeClass}">${esc(r.sheetLabel)}</span></td>
+              <td><strong>${esc(r.reportingMember)}</strong></td>
+              <td>${esc(r.exporter)}</td>
+              <td><span class="cat-tag">${esc(r.productCategory.split(' (')[0])}</span></td>
+              <td class="product-cell">${esc(r.subjectProduct)}</td>
+              <td style="white-space:nowrap;">${esc(r.primaryDate || '-')}</td>
+              <td><span class="badge ${statusClass}">${esc(r.status)}</span></td>
+              <td style="max-width:160px; word-break:break-word;">${esc(r.margins || r.appliedRate || '-')}</td>
+              <td>${linkHtml}</td>
+              <td><button class="btn btn-sm" onclick="openPortalModal(${globalIdx})">상세</button></td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      window._portalSortedRows = rows;
+      renderPager('portalPageInfo', 'portalPager', rows.length, start, pageRows.length, portalState.page, totalPages, p => {
+        portalState.page = p;
+        renderPortalTable();
+      });
+    }
+
+    function openPortalModal(idx) {
+      const r = window._portalSortedRows?.[idx];
+      if (!r) return;
+      document.getElementById('modalTitle').textContent = `[${r.sheetLabel}] ${r.reportingMember} → ${r.exporter}`;
+      const fields = [
+        ['구분', r.sheet],
+        ['규제국 (Reporting Member)', r.reportingMember],
+        ['대상국 (Exporter)', r.exporter],
+        ['품목 분류', r.productCategory],
+        ['대상 제품 (Subject product)', r.subjectProduct],
+        ['HS Section', r.hsSection],
+        ['ID Number', r.idNumber],
+        ['WTO 포탈 링크', r.link ? `<a class="wto-link" href="${esc(r.link)}" target="_blank" rel="noopener noreferrer">🔗 WTO 원문 페이지 열기</a>` : '-'],
+        ['상태', r.status],
+        ['조사 개시일 (Initiation date)', r.initiationDate],
+        ['조치 발효일 (Measure in force from)', r.inForceFrom],
+        ['조치 종료일 (Measure terminated on)', r.terminatedOn],
+        ['확정관세 징수일', r.definitiveDutyDate],
+        ['관보 공고일 (Publication date)', r.publicationDate],
+        ['관보 참조 (Publication Reference)', r.publicationRef],
+        ['개별 마진 범위 (Margins)', r.margins],
+        ['적용 세율 (Applied rate)', r.appliedRate],
+        ['추가 사유/정보 (Additional info)', r.additionalInfo],
+      ];
+      document.getElementById('modalBody').innerHTML = fields
+        .filter(([, v]) => v)
+        .map(([k, v]) => `<div class="modal-key">${esc(k)}</div><div class="modal-val">${k === 'WTO 포탈 링크' ? v : esc(v)}</div>`)
+        .join('');
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('detailModal').classList.remove('open');
+    }
+
+    function exportPortalCSV() {
+      const headers = ['구분', '규제국', '대상국', '품목분류', '대상제품', '개시/발효일', '상태', 'ID번호', '관세율/마진', '관보참조', 'WTO링크'];
+      const rows = (window._portalSortedRows || portalState.filtered).map(r => [
+        r.sheetLabel, r.reportingMember, r.exporter, r.productCategory, r.subjectProduct,
+        r.primaryDate, r.status, r.idNumber, r.margins || r.appliedRate, r.publicationRef, r.link
+      ]);
+      downloadCSV('wto_portal_filtered.csv', headers, rows);
+    }
+
+    // ==================== SEMIANNUAL LOGIC ====================
+    function applySemiFilters() {
+      const q = semiState.search.trim().toLowerCase();
+      semiState.filtered = semiState.records.filter(r => {
+        if (semiState.type !== 'ALL' && r.reportType !== semiState.type) return false;
+        if (semiState.member && r.reportingMember !== semiState.member) return false;
+        if (semiState.period && r.reportPeriod !== semiState.period) return false;
+        if (semiState.hideNil && r.isNil) return false;
+        if (q) {
+          const hay = `${r.reportingMember} ${r.documentSymbol} ${r.reportPeriod}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      semiState.page = 1;
+      renderSemiAll();
+    }
+
+    function resetSemiFilters() {
+      semiState.type = 'ALL';
+      semiState.member = '';
+      semiState.period = '';
+      semiState.search = '';
+      semiState.hideNil = false;
+      document.getElementById('sMember').value = '';
+      document.getElementById('sPeriod').value = '';
+      document.getElementById('sSearch').value = '';
+      document.getElementById('sHideNil').checked = false;
+      document.querySelectorAll('#semiTypePills .pill-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.type === 'ALL');
+      });
+      applySemiFilters();
+    }
+
+    function drillSemi({ member, period }) {
+      if (member !== undefined) {
+        semiState.member = semiState.member === member ? '' : member;
+        document.getElementById('sMember').value = semiState.member;
+      }
+      if (period !== undefined) {
+        semiState.period = semiState.period === period ? '' : period;
+        document.getElementById('sPeriod').value = semiState.period;
+      }
+      applySemiFilters();
+      document.getElementById('semiDetailSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderSemiAll() {
+      renderSemiKpis();
+      renderSemiCharts();
+      renderSemiChips();
+      renderSemiTable();
+    }
+
+    function renderSemiKpis() {
+      const rows = semiState.filtered;
+      const ad = rows.filter(r => r.reportType === 'AD').length;
+      const cvd = rows.filter(r => r.reportType === 'CVD').length;
+      const withLink = rows.filter(r => r.link).length;
+      const nilCount = rows.filter(r => r.isNil).length;
+      const countries = new Set(rows.map(r => r.reportingMember).filter(Boolean)).size;
+
+      document.getElementById('semiKpis').innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">전체 리포트 건수</div>
+          <div class="kpi-value">${rows.length.toLocaleString()}</div>
+          <div class="kpi-sub">현재 필터 기준</div>
+        </div>
+        <div class="kpi-card c-ad-inv">
+          <div class="kpi-label">AD Semiannual</div>
+          <div class="kpi-value">${ad.toLocaleString()}</div>
+          <div class="kpi-sub">반덤핑 반기보고서</div>
+        </div>
+        <div class="kpi-card c-cvd-inv">
+          <div class="kpi-label">CVD Semiannual</div>
+          <div class="kpi-value">${cvd.toLocaleString()}</div>
+          <div class="kpi-sub">상계관세 반기보고서</div>
+        </div>
+        <div class="kpi-card c-ad-mea">
+          <div class="kpi-label">문서 링크 제공</div>
+          <div class="kpi-value">${withLink.toLocaleString()}</div>
+          <div class="kpi-sub">클릭 가능 문서</div>
+        </div>
+        <div class="kpi-card c-slate">
+          <div class="kpi-label">NIL / 보고국 수</div>
+          <div class="kpi-value">${nilCount} / ${countries}</div>
+          <div class="kpi-sub">NIL 건수 / 국가 수</div>
+        </div>
+      `;
+    }
+
+    function renderSemiCharts() {
+      const mCounts = new Map();
+      const pCounts = new Map();
+      semiState.filtered.forEach(r => {
+        if (r.reportingMember) mCounts.set(r.reportingMember, (mCounts.get(r.reportingMember) || 0) + 1);
+        if (r.reportPeriod) pCounts.set(r.reportPeriod, (pCounts.get(r.reportPeriod) || 0) + 1);
+      });
+
+      const topM = [...mCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12);
+      const maxM = topM[0]?.[1] || 1;
+      document.getElementById('semiCountryChart').innerHTML = topM.length ? topM.map(([m, c]) => {
+        const sel = semiState.member === m ? ' selected' : '';
+        return `
+          <div class="bar-row${sel}" onclick='drillSemi({member: ${JSON.stringify(m)}})'>
+            <div class="bar-label">${esc(m)}</div>
+            <div class="bar-track"><div class="bar-seg seg-single" style="width:${(c / maxM) * 100}%"></div></div>
+            <div class="bar-count">${c}</div>
+          </div>
+        `;
+      }).join('') : '<div class="empty-state">데이터가 없습니다.</div>';
+
+      const topP = [...pCounts.entries()].sort((a, b) => b[0].localeCompare(a[0])).slice(0, 12);
+      const maxP = Math.max(...topP.map(x => x[1]), 1);
+      document.getElementById('semiPeriodChart').innerHTML = topP.length ? topP.map(([p, c]) => {
+        const sel = semiState.period === p ? ' selected' : '';
+        return `
+          <div class="bar-row${sel}" onclick='drillSemi({period: ${JSON.stringify(p)}})'>
+            <div class="bar-label">${esc(p)}</div>
+            <div class="bar-track"><div class="bar-seg seg-teal" style="width:${(c / maxP) * 100}%"></div></div>
+            <div class="bar-count">${c}</div>
+          </div>
+        `;
+      }).join('') : '<div class="empty-state">데이터가 없습니다.</div>';
+    }
+
+    function renderSemiChips() {
+      const chips = [];
+      if (semiState.type !== 'ALL') chips.push({ label: `구분: ${semiState.type}`, clear: () => { semiState.type = 'ALL'; document.querySelectorAll('#semiTypePills .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.type === 'ALL')); applySemiFilters(); } });
+      if (semiState.member) chips.push({ label: `보고국: ${semiState.member}`, clear: () => { semiState.member = ''; document.getElementById('sMember').value = ''; applySemiFilters(); } });
+      if (semiState.period) chips.push({ label: `보고기간: ${semiState.period}`, clear: () => { semiState.period = ''; document.getElementById('sPeriod').value = ''; applySemiFilters(); } });
+      if (semiState.hideNil) chips.push({ label: 'NIL 제외', clear: () => { semiState.hideNil = false; document.getElementById('sHideNil').checked = false; applySemiFilters(); } });
+      if (semiState.search) chips.push({ label: `검색: "${semiState.search}"`, clear: () => { semiState.search = ''; document.getElementById('sSearch').value = ''; applySemiFilters(); } });
+
+      const el = document.getElementById('semiActiveChips');
+      el.innerHTML = '';
+      chips.forEach(ch => {
+        const span = document.createElement('span');
+        span.className = 'chip';
+        span.innerHTML = `${esc(ch.label)} <button type="button" title="해제">×</button>`;
+        span.querySelector('button').onclick = ch.clear;
+        el.appendChild(span);
+      });
+    }
+
+    function sortSemi(key) {
+      if (semiState.sortKey === key) {
+        semiState.sortDir = semiState.sortDir === 'asc' ? 'desc' : 'asc';
+      } else {
+        semiState.sortKey = key;
+        semiState.sortDir = key === 'reportDate' ? 'desc' : 'asc';
+      }
+      renderSemiTable();
+    }
+
+    function renderSemiTable() {
+      const rows = [...semiState.filtered];
+      const { sortKey, sortDir } = semiState;
+      rows.sort((a, b) => {
+        const va = String(a[sortKey] || '');
+        const vb = String(b[sortKey] || '');
+        return sortDir === 'asc' ? va.localeCompare(vb) : vb.localeCompare(va);
+      });
+
+      document.getElementById('semiFilteredCount').textContent = rows.length.toLocaleString();
+      const pageSize = parseInt(document.getElementById('semiPageSize').value, 10) || 50;
+      const totalPages = Math.max(1, Math.ceil(rows.length / pageSize));
+      if (semiState.page > totalPages) semiState.page = totalPages;
+      const start = (semiState.page - 1) * pageSize;
+      const pageRows = rows.slice(start, start + pageSize);
+
+      const tbody = document.getElementById('semiTableBody');
+      if (!pageRows.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="empty-state">조건에 맞는 리포트가 없습니다.</td></tr>`;
+      } else {
+        tbody.innerHTML = pageRows.map(r => {
+          const badgeClass = r.reportType === 'AD' ? 'b-ad-inv' : 'b-cvd-inv';
+          let docHtml = '';
+          if (r.link) {
+            docHtml = `<a class="wto-link" href="${esc(r.link)}" target="_blank" rel="noopener noreferrer">🔗 ${esc(r.documentSymbol || '문서 열기')}</a>`;
+          } else if (r.isNil) {
+            docHtml = `<span class="badge b-nil">${esc(r.documentSymbol || 'Report is NIL')}</span>`;
+          } else {
+            docHtml = `<span>${esc(r.documentSymbol || '-')}</span>`;
+          }
+          return `
+            <tr>
+              <td><span class="badge ${badgeClass}">${esc(r.reportType)}</span></td>
+              <td><strong>${esc(r.reportingMember)}</strong></td>
+              <td style="white-space:nowrap;">${esc(r.reportPeriod)}</td>
+              <td style="white-space:nowrap;">${esc(r.reportDate)}</td>
+              <td>${docHtml}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      window._semiSortedRows = rows;
+      renderPager('semiPageInfo', 'semiPager', rows.length, start, pageRows.length, semiState.page, totalPages, p => {
+        semiState.page = p;
+        renderSemiTable();
+      });
+    }
+
+    function exportSemiCSV() {
+      const headers = ['구분', '보고국', '보고기간', '보고일자', '문서번호', '문서링크'];
+      const rows = (window._semiSortedRows || semiState.filtered).map(r => [
+        r.reportType, r.reportingMember, r.reportPeriod, r.reportDate, r.documentSymbol, r.link
+      ]);
+      downloadCSV('wto_semiannual_reports_filtered.csv', headers, rows);
+    }
+
+    function renderPager(infoId, pagerId, total, start, shown, page, totalPages, onPage) {
+      document.getElementById(infoId).textContent = total
+        ? `전체 ${total.toLocaleString()}건 중 ${(start + 1).toLocaleString()}–${(start + shown).toLocaleString()} 표시`
+        : '0건';
+
+      const pager = document.getElementById(pagerId);
+      pager.innerHTML = '';
+      if (totalPages <= 1) return;
+
+      const addBtn = (label, target, disabled = false, active = false) => {
+        const b = document.createElement('button');
+        b.className = 'btn btn-sm' + (active ? ' btn-primary' : '');
+        b.textContent = label;
+        b.disabled = disabled;
+        b.onclick = () => onPage(target);
+        pager.appendChild(b);
+      };
+
+      addBtn('◀ 이전', page - 1, page <= 1);
+      const span = document.createElement('span');
+      span.style.padding = '0 6px';
+      span.textContent = `${page} / ${totalPages}`;
+      pager.appendChild(span);
+      addBtn('다음 ▶', page + 1, page >= totalPages);
+    }
+
+    // ==================== EVENT BINDINGS ====================
+    document.getElementById('portalFileSelect').addEventListener('change', e => loadPortalData(e.target.value));
+    document.getElementById('semiFileSelect').addEventListener('change', e => loadSemiData(e.target.value));
+
+    document.querySelectorAll('#portalSheetPills .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#portalSheetPills .pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        portalState.sheet = btn.dataset.sheet;
+        applyPortalFilters();
+      });
+    });
+
+    document.getElementById('fReporting').addEventListener('change', e => { portalState.reporting = e.target.value; applyPortalFilters(); });
+    document.getElementById('fExporter').addEventListener('change', e => { portalState.exporter = e.target.value; applyPortalFilters(); });
+    document.getElementById('fCategory').addEventListener('change', e => { portalState.category = e.target.value; applyPortalFilters(); });
+    document.getElementById('fYear').addEventListener('change', e => { portalState.year = e.target.value; applyPortalFilters(); });
+    document.getElementById('fSearch').addEventListener('input', e => { portalState.search = e.target.value; applyPortalFilters(); });
+
+    document.querySelectorAll('#semiTypePills .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#semiTypePills .pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        semiState.type = btn.dataset.type;
+        applySemiFilters();
+      });
+    });
+
+    document.getElementById('sMember').addEventListener('change', e => { semiState.member = e.target.value; applySemiFilters(); });
+    document.getElementById('sPeriod').addEventListener('change', e => { semiState.period = e.target.value; applySemiFilters(); });
+    document.getElementById('sSearch').addEventListener('input', e => { semiState.search = e.target.value; applySemiFilters(); });
+    document.getElementById('sHideNil').addEventListener('change', e => { semiState.hideNil = e.target.checked; applySemiFilters(); });
+
+    window.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    // Start
+    initFiles();
+  </script>
+</body>
+</html>

@@ -258,7 +258,8 @@
         <div class="sub" id="subHeader">일간 대시보드 별표(★) 기사 주간 모음 및 공유 발행</div>
       </div>
       <div class="nav-links">
-        <a class="nav-switch-btn" href="./index.html" title="일간 뉴스 대시보드로 이동">📰 일간 뉴스</a>
+        <a class="nav-switch-btn" href="./index.html" title="통합 대시보드 초화면으로 이동">🏠 홈</a>
+        <a class="nav-switch-btn" href="./daily-news.html" title="일간 뉴스 대시보드로 이동">📰 일간 뉴스</a>
         <a class="nav-switch-btn" href="./weekly-remedy.html" title="21개국 주간 무역구제 공고 대시보드로 이동">⚖️ 주간 무역구제</a>
       </div>
     </div>
@@ -660,7 +661,7 @@ function render() {
       cardsEl.innerHTML = `
         <div class="empty-box">
           선택한 기간(${esc(fmtDate(localStartDate))} ~ ${esc(fmtDate(localEndDate))})에 별표(★)를 누른 기사가 없습니다.<br/>
-          <a href="./index.html" style="color:var(--accent);font-weight:800;">📰 일간 뉴스 대시보드</a>에서 관심 기사 우측 상단의 ☆ 버튼을 눌러 별표를 추가해 보세요.
+          <a href="./daily-news.html" style="color:var(--accent);font-weight:800;">📰 일간 뉴스 대시보드</a>에서 관심 기사 우측 상단의 ☆ 버튼을 눌러 별표를 추가해 보세요.
         </div>`;
     } else {
       cardsEl.innerHTML = `<div class="empty-box">검색/탭 필터 조건에 맞는 기사가 없습니다.</div>`;
