@@ -1,5 +1,5 @@
 {
-  "name": "일간 통상뉴스 통합 대시보드",
+  "name": "일간 뉴스 대시보드",
   "short_name": "통상뉴스",
   "start_url": "./index.html",
   "display": "standalone",
