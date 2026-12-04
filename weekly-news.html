@@ -203,11 +203,9 @@
     display:flex; align-items:center; justify-content:space-between; gap:6px;
     font-size:11px; font-weight:800; color:#1a73e8; margin-bottom:5px;
   }
-  .ai-summary-list {
-    margin:0; padding-left:16px; font-size:13px; color:#0f172a; line-height:1.55;
+  .ai-summary-text {
+    margin:0; font-size:13.2px; color:#1e293b; line-height:1.68; word-break:keep-all;
   }
-  .ai-summary-list li { margin-bottom:2px; }
-  .ai-summary-list li:last-child { margin-bottom:0; }
   .orig-excerpt {
     font-size:12px; color:#64748b; line-height:1.45; margin-bottom:10px;
   }
@@ -689,18 +687,17 @@ function render() {
     let summaryHtml = '';
     if (aiText) {
       const sents = aiText.split(/\r?\n+/).map(s => s.trim()).filter(Boolean);
-      const charCnt = sents.join(' ').length;
-      const listHtml = sents.map(s => `<li>${esc(s)}</li>`).join('');
+      const paragraph = sents.join(' ');
       const excerptHtml = d.summary
         ? `<details class="orig-excerpt"><summary>원문 발췌 보기</summary><div style="margin-top:4px;">${esc(d.summary)}</div></details>`
         : '';
       summaryHtml = `
         <div class="ai-summary-box">
           <div class="ai-summary-head">
-            <span>✨ Gemini 3문장 핵심 요약</span>
-            <span style="opacity:.8;">${charCnt}자</span>
+            <span>✨ Gemini 3문장 기사 요약</span>
+            <span style="opacity:.8;">${paragraph.length}자</span>
           </div>
-          <ul class="ai-summary-list">${listHtml}</ul>
+          <p class="ai-summary-text">${esc(paragraph)}</p>
         </div>
         ${excerptHtml}`;
     } else if (d.summary) {
