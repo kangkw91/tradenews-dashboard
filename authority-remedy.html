@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>조사기관 무역구제 정보 대시보드 (준비중)</title>
+  <title>21개국 조사기관 무역구제 대시보드 (철강 Master)</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#163a5f" />
@@ -11,164 +11,1913 @@
     :root {
       --bg: #f4f6f9;
       --surface: #ffffff;
+      --surface-alt: #f8fafc;
       --border: #e2e8f0;
+      --border-strong: #cbd5e1;
       --text: #0f172a;
-      --muted: #475569;
-      --light: #64748b;
-      --primary: #1e3a8a;
-      --accent: #0d9488;
-      --radius: 14px;
-      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --ad-color: #2563eb;
+      --cvd-color: #7c3aed;
+      --sg-color: #0d9488;
+      --other-color: #d97706;
+      --danger: #dc2626;
+      --success: #059669;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
     }
+
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Segoe UI', sans-serif;
+      font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.5;
     }
+
+    /* Header & Top Navigation (WTO 대시보드와 동일 톤앤매너) */
     .topbar {
       background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
       color: #fff;
-      padding: 16px 26px;
+      padding: 16px 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 14px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.18);
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.2);
     }
-    .brand h1 { margin: 0; font-size: 18px; font-weight: 800; }
-    .brand p { margin: 2px 0 0; font-size: 12px; color: rgba(255,255,255,0.78); }
-    .nav-actions {
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+    .brand p {
+      margin: 0;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav-link-btn {
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      transition: background 0.15s;
+    }
+    .nav-link-btn:hover { background: rgba(255, 255, 255, 0.26); }
+
+    /* Main Two Tabs */
+    .main-tabs {
+      display: flex;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 6px;
+    }
+    .main-tab-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.85);
+      padding: 10px 20px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.18s ease;
+    }
+    .main-tab-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+    }
+    .main-tab-btn.active {
+      background: #ffffff;
+      color: #1e3a8a;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+    .tab-badge {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      font-weight: 600;
+    }
+    .main-tab-btn.active .tab-badge {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .container {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+    }
+    @media (max-width: 768px) {
+      .topbar { padding: 14px 16px; }
+      .container { padding: 14px 12px 40px; }
+      .main-tab-btn { padding: 8px 12px; font-size: 13px; }
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-subtitle {
+      font-size: 12px;
+      color: var(--text-light);
+      margin: 2px 0 0;
+    }
+
+    /* Filter Bar */
+    .filter-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .file-picker {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
-    .nav-btn {
-      text-decoration: none;
-      color: #fff;
-      background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(255,255,255,0.22);
-      padding: 8px 14px;
-      border-radius: 9px;
-      font-size: 13px;
+    .file-badge {
+      font-size: 12.5px;
       font-weight: 700;
-      transition: background 0.15s;
-    }
-    .nav-btn:hover { background: rgba(255,255,255,0.24); }
-    .wrap {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 28px 20px 60px;
-    }
-    .hero-banner {
-      background: linear-gradient(135deg, #eff6ff 0%, #f0fdfa 100%);
+      color: #1e3a8a;
+      background: #eff6ff;
       border: 1px solid #bfdbfe;
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .field label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    select, input[type="text"] {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    select:focus, input[type="text"]:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    /* Pill buttons */
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .pill-btn {
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pill-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .pill-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .pill-btn.kr-toggle { border-color: #fca5a5; color: #b91c1c; background: #fef2f2; }
+    .pill-btn.kr-toggle.active { background: #dc2626; border-color: #dc2626; color: #fff; }
+
+    .btn {
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+      text-decoration: none;
+    }
+    .btn:hover { background: var(--surface-alt); border-color: #94a3b8; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-sm { padding: 4px 10px; font-size: 12px; }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 28px 26px;
-      margin-bottom: 22px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      border-top: 3px solid var(--primary);
+    }
+    .kpi-card.c-teal { border-top-color: var(--sg-color); }
+    .kpi-card.c-blue { border-top-color: var(--ad-color); }
+    .kpi-card.c-purple { border-top-color: var(--cvd-color); }
+    .kpi-card.c-amber { border-top-color: var(--other-color); }
+    .kpi-card.c-red { border-top-color: var(--danger); }
+    .kpi-card.c-slate { border-top-color: #475569; }
+    .kpi-label { font-size: 12px; font-weight: 600; color: var(--text-light); }
+    .kpi-value { font-size: 24px; font-weight: 800; margin-top: 4px; color: var(--text); letter-spacing: -0.5px; }
+    .kpi-sub { font-size: 11px; color: var(--text-light); margin-top: 2px; }
+
+    /* Overview Charts Layout */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 1024px) {
+      .overview-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Interactive Bar Chart */
+    .bar-list { display: flex; flex-direction: column; gap: 7px; }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 155px 1fr 48px;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.14s;
+    }
+    .bar-row:hover { background: var(--primary-soft); }
+    .bar-row.selected { background: #dbeafe; outline: 1.5px solid var(--primary); }
+    .bar-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bar-track {
+      height: 18px;
+      background: #f1f5f9;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+    }
+    .bar-seg { height: 100%; transition: width 0.25s ease; }
+    .seg-ad { background: var(--ad-color); }
+    .seg-cvd { background: var(--cvd-color); }
+    .seg-sg { background: var(--sg-color); }
+    .seg-other { background: var(--other-color); }
+    .seg-single { background: linear-gradient(90deg, #2563eb, #3b82f6); }
+    .seg-teal { background: linear-gradient(90deg, #0d9488, #14b8a6); }
+    .bar-count { font-size: 12.5px; font-weight: 700; text-align: right; color: var(--text-muted); }
+
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 11.5px; color: var(--text-muted); }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+    /* Country x Product Matrix */
+    .matrix-wrap { overflow-x: auto; }
+    table.matrix-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    table.matrix-table th, table.matrix-table td { border: 1px solid var(--border); padding: 7px 8px; text-align: center; }
+    table.matrix-table th { background: var(--surface-alt); font-weight: 700; color: var(--text-muted); white-space: nowrap; }
+    table.matrix-table th.row-hdr {
+      text-align: left;
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: var(--surface-alt);
+      min-width: 115px;
+      cursor: pointer;
+    }
+    table.matrix-table th.row-hdr:hover { background: #dbeafe; color: var(--primary); }
+    table.matrix-table td.m-cell { cursor: pointer; font-weight: 700; transition: transform 0.1s, outline 0.1s; }
+    table.matrix-table td.m-cell:hover { outline: 2px solid var(--primary); outline-offset: -2px; }
+    table.matrix-table td.m-cell.active-cell { outline: 2.5px solid #1e3a8a; outline-offset: -2px; }
+    table.matrix-table td.m-zero { color: #cbd5e1; font-weight: 400; cursor: default; }
+    table.matrix-table td.m-total { background: #f8fafc; font-weight: 800; color: var(--text); cursor: pointer; }
+    table.matrix-table td.m-total:hover { background: #dbeafe; }
+
+    /* Active Drilldown Chips */
+    .active-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .chip button {
+      border: none;
+      background: transparent;
+      color: #1e40af;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    /* Data Table */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    table.data-table th {
+      background: #f8fafc;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 11px;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+    }
+    table.data-table th:hover { background: #eff6ff; color: var(--primary); }
+    table.data-table td { padding: 9px 11px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    table.data-table tbody tr:hover { background: #f8fafc; }
+
+    /* Badges & Link Buttons */
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .b-ad { background: #dbeafe; color: #1d4ed8; }
+    .b-cvd { background: #ede9fe; color: #6d28d9; }
+    .b-sg { background: #ccfbf1; color: #0f766e; }
+    .b-ac { background: #fef3c7; color: #b45309; }
+    .b-trq { background: #fce7f3; color: #be185d; }
+    .b-inforce { background: #dcfce7; color: #15803d; }
+    .b-investigating { background: #dbeafe; color: #1d4ed8; }
+    .b-ended { background: #f1f5f9; color: #64748b; }
+    .b-kr { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+
+    .ext-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 11.5px;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .ext-link:hover { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+    .ai-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f0fdfa;
+      color: #0f766e;
+      border: 1px solid #99f6e4;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 11.5px;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .ai-link:hover { background: #0f766e; color: #fff; border-color: #0f766e; }
+
+    .product-cell { max-width: 280px; word-break: break-word; }
+    .product-en { display: block; font-size: 11px; color: var(--text-light); margin-top: 2px; }
+    .cat-tag {
+      display: inline-block;
+      font-size: 11px;
+      color: #334155;
+      background: #f1f5f9;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .notice-title-cell {
+      max-width: 300px;
+      word-break: break-word;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Pagination */
+    .table-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 18px;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
     }
-    .status-pill {
-      display: inline-block;
-      background: #fef3c7;
-      color: #92400e;
-      border: 1px solid #fde68a;
+    .pager { display: flex; align-items: center; gap: 6px; }
+
+    /* Sub-tabs */
+    .sub-tabs { display: inline-flex; background: #f1f5f9; padding: 3px; border-radius: 8px; gap: 4px; }
+    .sub-tab {
+      border: none;
+      background: transparent;
+      padding: 5px 11px;
+      border-radius: 6px;
       font-size: 12px;
-      font-weight: 800;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
     }
-    .hero-banner h2 { margin: 0 0 8px; font-size: 21px; color: #0f172a; }
-    .hero-banner p { margin: 0; font-size: 14px; color: var(--muted); max-width: 680px; }
+    .sub-tab.active { background: #fff; color: var(--primary); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-      margin-bottom: 22px;
-    }
-    .slot-card {
-      background: var(--surface);
-      border: 1.5px dashed #cbd5e1;
-      border-radius: var(--radius);
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
       padding: 20px;
-      box-shadow: var(--shadow);
     }
-    .slot-card .icon { font-size: 24px; margin-bottom: 8px; }
-    .slot-card h3 { margin: 0 0 6px; font-size: 15px; color: var(--text); }
-    .slot-card p { margin: 0; font-size: 13px; color: var(--light); }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 820px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 22px 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 8px 14px;
+      font-size: 13px;
+      margin-top: 12px;
+    }
+    .modal-key { font-weight: 700; color: var(--text-muted); }
+    .modal-val { color: var(--text); word-break: break-word; }
+    .modal-section-title {
+      margin: 18px 0 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    table.mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      border: 1px solid var(--border);
+    }
+    table.mini-table th {
+      background: #f8fafc;
+      color: var(--text-muted);
+      text-align: left;
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border-strong);
+      font-weight: 700;
+    }
+    table.mini-table td {
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
 
-    .table-placeholder {
-      background: var(--surface);
-      border: 1.5px dashed #cbd5e1;
-      border-radius: var(--radius);
-      padding: 36px 20px;
-      text-align: center;
-      color: var(--light);
+    .empty-state { text-align: center; padding: 36px 16px; color: var(--text-light); font-size: 13.5px; }
+    .hint {
+      font-size: 11.5px;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 600;
     }
-    .table-placeholder h3 { margin: 0 0 8px; color: var(--muted); font-size: 16px; }
-    .table-placeholder p { margin: 0; font-size: 13px; }
+    .loading-banner {
+      text-align: center;
+      padding: 24px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <h1>🏛️ 조사기관 무역구제 정보 대시보드</h1>
-      <p>주요국 무역구제 조사기관(US DOC/ITC, EU, CBSA, ADC, DGTR 등) 스크래핑 데이터 전용 공간</p>
+      <div class="brand-icon">🏛️</div>
+      <div>
+        <h1>21개국 조사기관 무역구제 대시보드</h1>
+        <p>주요 21개국 철강 무역구제 사건·공고·관세율 현황 (WTO 규제현황 매칭)</p>
+      </div>
     </div>
-    <div class="nav-actions">
-      <a class="nav-btn" href="./index.html">🏠 홈</a>
-      <a class="nav-btn" href="./wto-remedy.html">🌐 WTO 무역구제</a>
+
+    <div class="top-right">
+      <a class="nav-link-btn" href="./index.html" title="통합 포탈 초화면으로 이동">🏠 홈</a>
+      <a class="nav-link-btn" href="./wto-remedy.html" title="WTO 무역구제 현황으로 이동">🌐 WTO 무역구제</a>
+      <nav class="main-tabs" role="tablist">
+        <button class="main-tab-btn active" id="tabBtnCases" onclick="switchMainTab('cases')">
+          <span>📊 사건별 현황 (Case)</span>
+          <span class="tab-badge" id="casesTabCount">-</span>
+        </button>
+        <button class="main-tab-btn" id="tabBtnNotices" onclick="switchMainTab('notices')">
+          <span>📋 전체 공고 이력</span>
+          <span class="tab-badge" id="noticesTabCount">-</span>
+        </button>
+      </nav>
     </div>
   </header>
 
-  <main class="wrap">
-    <section class="hero-banner">
-      <div>
-        <span class="status-pill">🚧 데이터 연동 공간 준비 완료</span>
-        <h2>조사기관 무역구제 정보 대시보드 영역</h2>
-        <p>
-          추후 <strong>5. investigation authority scrapper</strong> 및 조사기관별 수집 엑셀/JSON 데이터가 준비되면,
-          이 페이지에 국가·조사기관·품목별 필터, 개요 차트, 공고 원문 링크 및 상세 테이블을 바로 연결할 수 있도록 구성해 두었습니다.
-        </p>
+  <main class="container">
+    <!-- ==================== TAB 1: 사건별 현황 (Case 단위) ==================== -->
+    <section id="panelCases" class="tab-panel active">
+      <div class="card">
+        <div class="filter-top-row">
+          <div class="file-picker">
+            <span class="file-badge" id="sourceFileBadge">📁 데이터 로딩 중...</span>
+            <button class="btn" onclick="reloadAll()">🔄 새로고침</button>
+          </div>
+          <div class="pill-group" id="caseTypePills">
+            <button class="pill-btn active" data-type="ALL">전체</button>
+            <button class="pill-btn" data-type="AD">AD (반덤핑)</button>
+            <button class="pill-btn" data-type="CVD">CVD (상계관세)</button>
+            <button class="pill-btn" data-type="SG">SG (세이프가드)</button>
+            <button class="pill-btn" data-type="AC">AC (우회방지)</button>
+            <button class="pill-btn" data-type="TRQ">TRQ</button>
+            <button class="pill-btn kr-toggle" id="caseKrToggle" onclick="toggleCaseKr()">🇰🇷 한국 피소만</button>
+          </div>
+        </div>
+
+        <div class="filter-grid">
+          <div class="field">
+            <label for="cReporting">제소국 (조사기관)</label>
+            <select id="cReporting"><option value="">전체 21개국</option></select>
+          </div>
+          <div class="field">
+            <label for="cTarget">피소국 (대상국)</label>
+            <select id="cTarget"><option value="">전체 피소국</option></select>
+          </div>
+          <div class="field">
+            <label for="cCategory">품목 분류 (WTO 매칭)</label>
+            <select id="cCategory"><option value="">전체 품목</option></select>
+          </div>
+          <div class="field">
+            <label for="cStatus">진행상황</label>
+            <select id="cStatus"><option value="">전체 상태</option></select>
+          </div>
+          <div class="field">
+            <label for="cYear">연도 (최신 공고)</label>
+            <select id="cYear"><option value="">전체 연도</option></select>
+          </div>
+          <div class="field">
+            <label for="cSearch">제품명 / Case# / 업체 검색</label>
+            <input type="text" id="cSearch" placeholder="예: 열연, OCTG, A-580, POSCO..." />
+          </div>
+          <div class="field" style="flex-direction:row; gap:8px;">
+            <button class="btn" style="flex:1; justify-content:center;" onclick="resetCaseFilters()">✕ 필터 초기화</button>
+          </div>
+        </div>
       </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <a href="./wto-remedy.html" style="text-decoration:none;background:#1d4ed8;color:#fff;padding:10px 18px;border-radius:10px;font-weight:700;font-size:13.5px;">🌐 WTO 무역구제 바로가기</a>
-        <a href="./index.html" style="text-decoration:none;background:#fff;color:#1e3a8a;border:1px solid #cbd5e1;padding:10px 18px;border-radius:10px;font-weight:700;font-size:13.5px;">🏠 포탈 홈으로</a>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid" id="caseKpis"></div>
+
+      <!-- Overview Charts Row -->
+      <div class="overview-grid">
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">🌍 국가별 규제 현황 (Top 12)</h2>
+              <p class="card-subtitle">항목을 클릭하면 아래 상세 사건 목록이 해당 국가로 자동 필터링됩니다.</p>
+            </div>
+            <div class="sub-tabs">
+              <button class="sub-tab active" id="btnRankReporting" onclick="setCountryRankMode('reporting')">제소국 기준</button>
+              <button class="sub-tab" id="btnRankTarget" onclick="setCountryRankMode('target')">피소국 기준</button>
+            </div>
+          </div>
+          <div class="legend" style="margin-bottom:10px;">
+            <span class="legend-item"><span class="legend-dot seg-ad"></span>AD</span>
+            <span class="legend-item"><span class="legend-dot seg-cvd"></span>CVD</span>
+            <span class="legend-item"><span class="legend-dot seg-sg"></span>SG</span>
+            <span class="legend-item"><span class="legend-dot seg-other"></span>AC / TRQ</span>
+          </div>
+          <div class="bar-list" id="caseCountryChart"></div>
+        </div>
+
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">📦 품목별 규제 현황 (WTO 품목 체계)</h2>
+              <p class="card-subtitle">품목을 클릭하면 아래 상세 테이블에 해당 철강 품목 사건이 나열됩니다.</p>
+            </div>
+            <span class="hint">클릭하여 상세 조회</span>
+          </div>
+          <div class="bar-list" id="caseProductChart"></div>
+        </div>
+      </div>
+
+      <!-- Country x Product Matrix -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">🔎 제소국 × 품목별 규제 개요 매트릭스 (Top 12 제소국)</h2>
+            <p class="card-subtitle">WTO 규제현황 페이지와 동일한 매트릭스 구조입니다. 숫자 셀을 클릭해 아래 상세 사건을 확인하세요.</p>
+          </div>
+          <span class="hint">셀 또는 국가명 클릭 → 하단 상세 테이블 이동</span>
+        </div>
+        <div class="matrix-wrap" id="caseMatrix"></div>
+      </div>
+
+      <!-- Detailed Case Table -->
+      <div class="card" id="caseDetailSection">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">📋 상세 사건 목록 (<span id="caseFilteredCount">0</span>건)</h2>
+            <p class="card-subtitle">헤더 클릭으로 정렬하고, <strong>이력/상세</strong> 버튼으로 업체별 관세율과 전체 공고 타임라인을 확인하세요.</p>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <select id="casePageSize" style="width:auto;" onchange="caseState.page=1; renderCaseTable();">
+              <option value="50">50건씩 보기</option>
+              <option value="100">100건씩 보기</option>
+              <option value="500">500건씩 보기</option>
+              <option value="99999">전체 보기</option>
+            </select>
+            <button class="btn btn-primary" onclick="exportCasesCSV()">⬇ CSV 다운로드</button>
+          </div>
+        </div>
+
+        <div class="active-chips" id="caseActiveChips"></div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th onclick="sortCases('rt')">규제 ⇅</th>
+                <th onclick="sortCases('rc')">제소국 ⇅</th>
+                <th onclick="sortCases('tc')">피소국 ⇅</th>
+                <th onclick="sortCases('cn')">Case# ⇅</th>
+                <th onclick="sortCases('pc')">품목 분류 ⇅</th>
+                <th onclick="sortCases('pk')">제품명 ⇅</th>
+                <th onclick="sortCases('ld')">최신공고일 ⇅</th>
+                <th onclick="sortCases('ps')">진행상황 ⇅</th>
+                <th>대표 관세율</th>
+                <th onclick="sortCases('nc')">공고 ⇅</th>
+                <th>원문 / AI요약</th>
+                <th>상세</th>
+              </tr>
+            </thead>
+            <tbody id="caseTableBody">
+              <tr><td colspan="12" class="loading-banner">데이터를 불러오는 중입니다...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-footer">
+          <div id="casePageInfo"></div>
+          <div class="pager" id="casePager"></div>
+        </div>
       </div>
     </section>
 
-    <section class="grid">
-      <div class="slot-card">
-        <div class="icon">🔍</div>
-        <h3>필터 영역 (예정)</h3>
-        <p>조사기관(DOC, ITC, EC, CBSA 등), 조치유형(AD/CVD/SG), 품목, 진행단계, 기간별 선별 필터</p>
-      </div>
-      <div class="slot-card">
-        <div class="icon">📊</div>
-        <h3>기관·국가별 개요 차트 (예정)</h3>
-        <p>각 조사기관별 신규 개시·예비판정·최종판정·연례재심 건수 및 품목별 규제 현황 요약</p>
-      </div>
-      <div class="slot-card">
-        <div class="icon">📅</div>
-        <h3>주요 일정 / 마감일 트래커 (예정)</h3>
-        <p>질의서 마감, 공청회, 예비/최종판정 예정일 및 최근 업데이트 공고 하이라이트</p>
-      </div>
-    </section>
+    <!-- ==================== TAB 2: 전체 공고 이력 (Notice 단위) ==================== -->
+    <section id="panelNotices" class="tab-panel">
+      <div class="card">
+        <div class="filter-top-row">
+          <div class="pill-group" id="noticeTypePills">
+            <button class="pill-btn active" data-type="ALL">전체 규제</button>
+            <button class="pill-btn" data-type="AD">AD</button>
+            <button class="pill-btn" data-type="CVD">CVD</button>
+            <button class="pill-btn" data-type="SG">SG</button>
+            <button class="pill-btn" data-type="AC">AC</button>
+            <button class="pill-btn" data-type="TRQ">TRQ</button>
+          </div>
+          <div class="pill-group" id="noticeStatusPills">
+            <button class="pill-btn active" data-status="ALL">전체 상태</button>
+            <button class="pill-btn" data-status="규제중">규제중</button>
+            <button class="pill-btn" data-status="조사중">조사중</button>
+            <button class="pill-btn" data-status="규제종결">규제종결</button>
+            <button class="pill-btn kr-toggle" id="noticeKrToggle" onclick="toggleNoticeKr()">🇰🇷 한국 피소만</button>
+          </div>
+        </div>
 
-    <section class="table-placeholder">
-      <h3>📋 조사기관 상세 공고 테이블 영역 (연동 예정)</h3>
-      <p>데이터 파일 경로: <code>./data/authority_remedy.json</code> 연동 시 자동으로 목록 및 원문 링크가 표시됩니다.</p>
+        <div class="filter-grid">
+          <div class="field">
+            <label for="nReporting">제소국</label>
+            <select id="nReporting"><option value="">전체 21개국</option></select>
+          </div>
+          <div class="field">
+            <label for="nTarget">피소국</label>
+            <select id="nTarget"><option value="">전체 피소국</option></select>
+          </div>
+          <div class="field">
+            <label for="nCategory">품목 분류</label>
+            <select id="nCategory"><option value="">전체 품목</option></select>
+          </div>
+          <div class="field">
+            <label for="nStage">조사단계 (구분)</label>
+            <select id="nStage"><option value="">전체 단계</option></select>
+          </div>
+          <div class="field">
+            <label for="nYear">연도 (시행/공고)</label>
+            <select id="nYear"><option value="">전체 연도</option></select>
+          </div>
+          <div class="field">
+            <label for="nSearch">공고문 / 제품명 / Case# 검색</label>
+            <input type="text" id="nSearch" placeholder="예: 일몰재심, 예비판정, 열연, A-580..." />
+          </div>
+          <div class="field" style="flex-direction:row; gap:8px;">
+            <button class="btn" style="flex:1; justify-content:center;" onclick="resetNoticeFilters()">✕ 필터 초기화</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notice KPIs -->
+      <div class="kpi-grid" id="noticeKpis"></div>
+
+      <!-- Notice Charts -->
+      <div class="overview-grid">
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">🌍 제소국별 공고 건수 (Top 12)</h2>
+              <p class="card-subtitle">국가를 클릭하면 해당 조사기관 공고만 필터링됩니다.</p>
+            </div>
+          </div>
+          <div class="bar-list" id="noticeCountryChart"></div>
+        </div>
+
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">📅 연도별 공고 추이 (최근 12년)</h2>
+              <p class="card-subtitle">연도를 클릭하면 해당 연도 공고만 필터링됩니다.</p>
+            </div>
+          </div>
+          <div class="bar-list" id="noticeYearChart"></div>
+        </div>
+      </div>
+
+      <!-- Notice Table -->
+      <div class="card" id="noticeDetailSection">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">📑 전체 공고 이력 (<span id="noticeFilteredCount">0</span>건)</h2>
+            <p class="card-subtitle">원문 링크로 조사기관 공식 공고를 열고, AI요약으로 핵심 내용을 바로 확인할 수 있습니다.</p>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <select id="noticePageSize" style="width:auto;" onchange="noticeState.page=1; renderNoticeTable();">
+              <option value="50">50건씩 보기</option>
+              <option value="100">100건씩 보기</option>
+              <option value="500">500건씩 보기</option>
+            </select>
+            <button class="btn btn-primary" onclick="exportNoticesCSV()">⬇ CSV 다운로드</button>
+          </div>
+        </div>
+
+        <div class="active-chips" id="noticeActiveChips"></div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th onclick="sortNotices('rt')">규제 ⇅</th>
+                <th onclick="sortNotices('rc')">제소국 ⇅</th>
+                <th onclick="sortNotices('tc')">피소국 ⇅</th>
+                <th onclick="sortNotices('cn')">Case# ⇅</th>
+                <th onclick="sortNotices('pc')">품목 분류 ⇅</th>
+                <th onclick="sortNotices('pk')">제품명 ⇅</th>
+                <th onclick="sortNotices('sd')">시행/공고일 ⇅</th>
+                <th onclick="sortNotices('sg')">조사단계 / 조치 ⇅</th>
+                <th onclick="sortNotices('ps')">진행상황 ⇅</th>
+                <th>관세율</th>
+                <th>공고문 / 원문</th>
+                <th>상세</th>
+              </tr>
+            </thead>
+            <tbody id="noticeTableBody">
+              <tr><td colspan="12" class="loading-banner">전체 공고 데이터를 불러오는 중입니다...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-footer">
+          <div id="noticePageInfo"></div>
+          <div class="pager" id="noticePager"></div>
+        </div>
+      </div>
     </section>
   </main>
+
+  <!-- Detail Modal -->
+  <div class="modal-backdrop" id="detailModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <div class="card-header" style="margin-bottom:4px;">
+        <h3 class="card-title" id="modalTitle" style="font-size:16px;">상세 정보</h3>
+        <button class="btn btn-sm" onclick="closeModal()">✕ 닫기</button>
+      </div>
+      <div class="modal-grid" id="modalBody"></div>
+      <div id="modalExtra"></div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== STATE ====================
+    let metaInfo = null;
+    let noticesLoaded = false;
+    let noticesLoadingPromise = null;
+    let noticesByCase = new Map();
+
+    const caseState = {
+      records: [],
+      filtered: [],
+      regType: 'ALL',
+      krOnly: false,
+      reporting: '',
+      target: '',
+      category: '',
+      status: '',
+      year: '',
+      search: '',
+      rankMode: 'reporting',
+      sortKey: 'ld',
+      sortDir: 'desc',
+      page: 1,
+    };
+
+    const noticeState = {
+      records: [],
+      filtered: [],
+      regType: 'ALL',
+      status: 'ALL',
+      krOnly: false,
+      reporting: '',
+      target: '',
+      category: '',
+      stage: '',
+      year: '',
+      search: '',
+      sortKey: 'sd',
+      sortDir: 'desc',
+      page: 1,
+    };
+
+    // ==================== HELPERS ====================
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function regBadgeClass(rt) {
+      if (rt === 'AD') return 'b-ad';
+      if (rt === 'CVD') return 'b-cvd';
+      if (rt === 'SG') return 'b-sg';
+      if (rt === 'AC') return 'b-ac';
+      if (rt === 'TRQ') return 'b-trq';
+      return 'b-ended';
+    }
+
+    function statusBadgeClass(ps) {
+      if (ps === '규제중') return 'b-inforce';
+      if (ps === '조사중') return 'b-investigating';
+      return 'b-ended';
+    }
+
+    function makeGeminiUrl(url) {
+      if (!url || !url.toLowerCase().startsWith('http')) return '';
+      const prompt = '다음 공고문 URL을 읽고 한국어로 핵심 내용을 개조식으로 요약해줘(품목, 대상국/기업, 조치내용, 관세율, 주요일정): ' + url;
+      return 'https://www.google.com/search?q=' + encodeURIComponent(prompt) + '&udm=50';
+    }
+
+    function shortCat(cat) {
+      return String(cat || '').split(' (')[0];
+    }
+
+    function populateSelect(elId, values, defaultLabel, sortDesc = false) {
+      const el = document.getElementById(elId);
+      const prev = el.value;
+      const uniq = [...new Set(values.filter(Boolean))].sort((a, b) =>
+        sortDesc ? String(b).localeCompare(String(a)) : String(a).localeCompare(String(b), 'ko')
+      );
+      el.innerHTML = `<option value="">${esc(defaultLabel)}</option>` +
+        uniq.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
+      if (uniq.includes(prev)) el.value = prev;
+    }
+
+    function downloadCSV(filename, headers, rows) {
+      const csvEscape = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const lines = [headers.map(csvEscape).join(',')];
+      rows.forEach(r => lines.push(r.map(csvEscape).join(',')));
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function switchMainTab(tab) {
+      const isCases = tab === 'cases';
+      document.getElementById('tabBtnCases').classList.toggle('active', isCases);
+      document.getElementById('tabBtnNotices').classList.toggle('active', !isCases);
+      document.getElementById('panelCases').classList.toggle('active', isCases);
+      document.getElementById('panelNotices').classList.toggle('active', !isCases);
+      if (!isCases) {
+        ensureNoticesLoaded().then(() => applyNoticeFilters());
+      }
+    }
+
+    // ==================== DATA LOADING ====================
+    async function initData() {
+      const bust = '?v=' + Date.now();
+      try {
+        const [metaRes, casesRes] = await Promise.all([
+          fetch('./data/authority_meta.json' + bust),
+          fetch('./data/authority_cases.json' + bust),
+        ]);
+        metaInfo = await metaRes.json();
+        const casesData = await casesRes.json();
+
+        document.getElementById('sourceFileBadge').textContent =
+          `📁 ${metaInfo.sourceFile} (기준일: ${metaInfo.fileDate})`;
+        document.getElementById('casesTabCount').textContent = Number(metaInfo.totalCases).toLocaleString();
+        document.getElementById('noticesTabCount').textContent = Number(metaInfo.totalNotices).toLocaleString();
+
+        caseState.records = casesData.records || [];
+        populateSelect('cReporting', caseState.records.map(r => r.rc), '전체 21개국');
+        populateSelect('cTarget', caseState.records.map(r => r.tc), '전체 피소국');
+        populateSelect('cCategory', caseState.records.map(r => r.pc), '전체 품목');
+        populateSelect('cStatus', caseState.records.map(r => r.ps), '전체 상태');
+        populateSelect('cYear', caseState.records.map(r => r.yr), '전체 연도', true);
+
+        applyCaseFilters();
+
+        // Preload notices in background so Tab 2 and Case Timeline modal are instant
+        ensureNoticesLoaded();
+      } catch (err) {
+        document.getElementById('caseTableBody').innerHTML =
+          `<tr><td colspan="12" class="empty-state">데이터 로드 실패: ${esc(err.message)}</td></tr>`;
+      }
+    }
+
+    async function ensureNoticesLoaded() {
+      if (noticesLoaded) return;
+      if (noticesLoadingPromise) return noticesLoadingPromise;
+
+      noticesLoadingPromise = (async () => {
+        const res = await fetch('./data/authority_notices.json?v=' + Date.now());
+        const data = await res.json();
+        noticeState.records = data.records || [];
+        noticesByCase = new Map();
+        for (const n of noticeState.records) {
+          if (!noticesByCase.has(n.ck)) noticesByCase.set(n.ck, []);
+          noticesByCase.get(n.ck).push(n);
+        }
+        populateSelect('nReporting', noticeState.records.map(r => r.rc), '전체 21개국');
+        populateSelect('nTarget', noticeState.records.map(r => r.tc), '전체 피소국');
+        populateSelect('nCategory', noticeState.records.map(r => r.pc), '전체 품목');
+        populateSelect('nStage', noticeState.records.map(r => r.sg), '전체 단계');
+        populateSelect('nYear', noticeState.records.map(r => r.yr), '전체 연도', true);
+        noticesLoaded = true;
+      })();
+      return noticesLoadingPromise;
+    }
+
+    async function reloadAll() {
+      noticesLoaded = false;
+      noticesLoadingPromise = null;
+      await initData();
+    }
+
+    // ==================== TAB 1: CASES LOGIC ====================
+    function toggleCaseKr() {
+      caseState.krOnly = !caseState.krOnly;
+      document.getElementById('caseKrToggle').classList.toggle('active', caseState.krOnly);
+      applyCaseFilters();
+    }
+
+    function applyCaseFilters() {
+      const q = caseState.search.trim().toLowerCase();
+      caseState.filtered = caseState.records.filter(r => {
+        if (caseState.regType !== 'ALL' && r.rt !== caseState.regType) return false;
+        if (caseState.krOnly && !r.kr) return false;
+        if (caseState.reporting && r.rc !== caseState.reporting) return false;
+        if (caseState.target && r.tc !== caseState.target) return false;
+        if (caseState.category && r.pc !== caseState.category) return false;
+        if (caseState.status && r.ps !== caseState.status) return false;
+        if (caseState.year && r.yr !== caseState.year) return false;
+        if (q) {
+          const hay = `${r.rc} ${r.tc} ${r.te} ${r.cn} ${r.pk} ${r.pe} ${r.pc} ${r.st} ${r.ac} ${r.cs} ${r.dr}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      caseState.page = 1;
+      renderCaseAll();
+    }
+
+    function resetCaseFilters() {
+      caseState.regType = 'ALL';
+      caseState.krOnly = false;
+      caseState.reporting = '';
+      caseState.target = '';
+      caseState.category = '';
+      caseState.status = '';
+      caseState.year = '';
+      caseState.search = '';
+      document.getElementById('cReporting').value = '';
+      document.getElementById('cTarget').value = '';
+      document.getElementById('cCategory').value = '';
+      document.getElementById('cStatus').value = '';
+      document.getElementById('cYear').value = '';
+      document.getElementById('cSearch').value = '';
+      document.getElementById('caseKrToggle').classList.remove('active');
+      document.querySelectorAll('#caseTypePills .pill-btn[data-type]').forEach(b => {
+        b.classList.toggle('active', b.dataset.type === 'ALL');
+      });
+      applyCaseFilters();
+    }
+
+    function setCountryRankMode(mode) {
+      caseState.rankMode = mode;
+      document.getElementById('btnRankReporting').classList.toggle('active', mode === 'reporting');
+      document.getElementById('btnRankTarget').classList.toggle('active', mode === 'target');
+      renderCaseCharts();
+    }
+
+    function drillCase({ reporting, target, category }) {
+      if (reporting !== undefined) {
+        caseState.reporting = caseState.reporting === reporting ? '' : reporting;
+        document.getElementById('cReporting').value = caseState.reporting;
+      }
+      if (target !== undefined) {
+        caseState.target = caseState.target === target ? '' : target;
+        document.getElementById('cTarget').value = caseState.target;
+      }
+      if (category !== undefined) {
+        caseState.category = caseState.category === category ? '' : category;
+        document.getElementById('cCategory').value = caseState.category;
+      }
+      applyCaseFilters();
+      document.getElementById('caseDetailSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function drillMatrixCell(reporting, category) {
+      const same = caseState.reporting === reporting && caseState.category === category;
+      caseState.reporting = same ? '' : reporting;
+      caseState.category = same ? '' : category;
+      document.getElementById('cReporting').value = caseState.reporting;
+      document.getElementById('cCategory').value = caseState.category;
+      applyCaseFilters();
+      document.getElementById('caseDetailSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderCaseAll() {
+      renderCaseKpis();
+      renderCaseCharts();
+      renderCaseMatrix();
+      renderCaseChips();
+      renderCaseTable();
+    }
+
+    function renderCaseKpis() {
+      const rows = caseState.filtered;
+      const inForce = rows.filter(r => r.ps === '규제중').length;
+      const investigating = rows.filter(r => r.ps === '조사중').length;
+      const ended = rows.filter(r => r.ps === '규제종결' || r.ps === '관세미부과').length;
+      const krCount = rows.filter(r => r.kr).length;
+      const ad = rows.filter(r => r.rt === 'AD').length;
+      const cvd = rows.filter(r => r.rt === 'CVD').length;
+      const other = rows.length - ad - cvd;
+      const totalNoticeSum = rows.reduce((acc, r) => acc + (r.nc || 0), 0);
+
+      document.getElementById('caseKpis').innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">전체 사건 (Case)</div>
+          <div class="kpi-value">${rows.length.toLocaleString()}</div>
+          <div class="kpi-sub">포함 공고 ${totalNoticeSum.toLocaleString()}건</div>
+        </div>
+        <div class="kpi-card c-teal">
+          <div class="kpi-label">규제중 (발효)</div>
+          <div class="kpi-value">${inForce.toLocaleString()}</div>
+          <div class="kpi-sub">현재 관세/조치 유지</div>
+        </div>
+        <div class="kpi-card c-blue">
+          <div class="kpi-label">조사중 (진행)</div>
+          <div class="kpi-value">${investigating.toLocaleString()}</div>
+          <div class="kpi-sub">원심·재심 조사 진행</div>
+        </div>
+        <div class="kpi-card c-slate">
+          <div class="kpi-label">규제종결 / 미부과</div>
+          <div class="kpi-value">${ended.toLocaleString()}</div>
+          <div class="kpi-sub">종료·철회·미부과</div>
+        </div>
+        <div class="kpi-card c-red">
+          <div class="kpi-label">🇰🇷 한국 피소 사건</div>
+          <div class="kpi-value">${krCount.toLocaleString()}</div>
+          <div class="kpi-sub">현재 필터 내 한국 대상</div>
+        </div>
+        <div class="kpi-card c-purple">
+          <div class="kpi-label">AD / CVD / 기타</div>
+          <div class="kpi-value" style="font-size:19px; padding-top:4px;">${ad} / ${cvd} / ${other}</div>
+          <div class="kpi-sub">기타: SG · AC · TRQ</div>
+        </div>
+      `;
+    }
+
+    function renderCaseCharts() {
+      const rows = caseState.filtered;
+      const field = caseState.rankMode === 'reporting' ? 'rc' : 'tc';
+      const byCountry = new Map();
+
+      rows.forEach(r => {
+        const key = r[field] || '미상';
+        if (!byCountry.has(key)) byCountry.set(key, { total: 0, AD: 0, CVD: 0, SG: 0, OTHER: 0 });
+        const b = byCountry.get(key);
+        b.total++;
+        if (r.rt === 'AD') b.AD++;
+        else if (r.rt === 'CVD') b.CVD++;
+        else if (r.rt === 'SG') b.SG++;
+        else b.OTHER++;
+      });
+
+      const topC = [...byCountry.entries()].sort((a, b) => b[1].total - a[1].total).slice(0, 12);
+      const maxC = topC[0]?.[1].total || 1;
+      const activeCountry = caseState.rankMode === 'reporting' ? caseState.reporting : caseState.target;
+
+      document.getElementById('caseCountryChart').innerHTML = topC.length ? topC.map(([name, d]) => {
+        const sel = activeCountry === name ? ' selected' : '';
+        const clickArg = caseState.rankMode === 'reporting'
+          ? `{reporting: ${JSON.stringify(name)}}`
+          : `{target: ${JSON.stringify(name)}}`;
+        return `
+          <div class="bar-row${sel}" onclick='drillCase(${clickArg})' title="${esc(name)}: 총 ${d.total}건 (AD ${d.AD} / CVD ${d.CVD} / SG ${d.SG} / 기타 ${d.OTHER})">
+            <div class="bar-label">${esc(name)}</div>
+            <div class="bar-track">
+              <div class="bar-seg seg-ad" style="width:${(d.AD / maxC) * 100}%"></div>
+              <div class="bar-seg seg-cvd" style="width:${(d.CVD / maxC) * 100}%"></div>
+              <div class="bar-seg seg-sg" style="width:${(d.SG / maxC) * 100}%"></div>
+              <div class="bar-seg seg-other" style="width:${(d.OTHER / maxC) * 100}%"></div>
+            </div>
+            <div class="bar-count">${d.total}</div>
+          </div>
+        `;
+      }).join('') : '<div class="empty-state">조건에 맞는 데이터가 없습니다.</div>';
+
+      // Product Category Bar Chart
+      const byProd = new Map();
+      rows.forEach(r => {
+        const cat = r.pc || '기타 철강·금속 (Other)';
+        byProd.set(cat, (byProd.get(cat) || 0) + 1);
+      });
+      const topP = [...byProd.entries()].sort((a, b) => b[1] - a[1]);
+      const maxP = topP[0]?.[1] || 1;
+
+      document.getElementById('caseProductChart').innerHTML = topP.length ? topP.map(([cat, cnt]) => {
+        const sel = caseState.category === cat ? ' selected' : '';
+        return `
+          <div class="bar-row${sel}" onclick='drillCase({category: ${JSON.stringify(cat)}})' title="${esc(cat)}: ${cnt}건">
+            <div class="bar-label">${esc(shortCat(cat))}</div>
+            <div class="bar-track">
+              <div class="bar-seg seg-teal" style="width:${(cnt / maxP) * 100}%"></div>
+            </div>
+            <div class="bar-count">${cnt}</div>
+          </div>
+        `;
+      }).join('') : '<div class="empty-state">조건에 맞는 데이터가 없습니다.</div>';
+    }
+
+    function renderCaseMatrix() {
+      const rows = caseState.filtered;
+      if (!rows.length) {
+        document.getElementById('caseMatrix').innerHTML = '<div class="empty-state">표시할 매트릭스 데이터가 없습니다.</div>';
+        return;
+      }
+
+      const cTotals = new Map();
+      const pTotals = new Map();
+      const counts = new Map();
+
+      rows.forEach(r => {
+        const c = r.rc || '미상';
+        const p = r.pc || '기타 철강·금속 (Other)';
+        cTotals.set(c, (cTotals.get(c) || 0) + 1);
+        pTotals.set(p, (pTotals.get(p) || 0) + 1);
+        const key = `${c}|||${p}`;
+        counts.set(key, (counts.get(key) || 0) + 1);
+      });
+
+      const countries = [...cTotals.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12).map(x => x[0]);
+      const products = [...pTotals.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10).map(x => x[0]);
+
+      let maxCell = 1;
+      countries.forEach(c => products.forEach(p => {
+        const v = counts.get(`${c}|||${p}`) || 0;
+        if (v > maxCell) maxCell = v;
+      }));
+
+      let html = `<table class="matrix-table"><thead><tr><th class="row-hdr">제소국 \\ 품목</th>`;
+      products.forEach(p => {
+        html += `<th title="${esc(p)}">${esc(shortCat(p))}</th>`;
+      });
+      html += `<th>합계</th></tr></thead><tbody>`;
+
+      countries.forEach(c => {
+        html += `<tr><th class="row-hdr" onclick='drillCase({reporting: ${JSON.stringify(c)}})'>${esc(c)}</th>`;
+        products.forEach(p => {
+          const v = counts.get(`${c}|||${p}`) || 0;
+          if (!v) {
+            html += `<td class="m-zero">-</td>`;
+          } else {
+            const alpha = Math.min(0.82, 0.12 + (v / maxCell) * 0.7);
+            const textColor = alpha > 0.48 ? '#ffffff' : '#0f172a';
+            const activeCls = (caseState.reporting === c && caseState.category === p) ? ' active-cell' : '';
+            html += `<td class="m-cell${activeCls}" style="background:rgba(13,148,136,${alpha.toFixed(2)});color:${textColor};" onclick='drillMatrixCell(${JSON.stringify(c)}, ${JSON.stringify(p)})'>${v}</td>`;
+          }
+        });
+        html += `<td class="m-total" onclick='drillCase({reporting: ${JSON.stringify(c)}})'>${cTotals.get(c)}</td></tr>`;
+      });
+
+      html += `</tbody></table>`;
+      document.getElementById('caseMatrix').innerHTML = html;
+    }
+
+    function renderCaseChips() {
+      const chips = [];
+      if (caseState.regType !== 'ALL') chips.push({ label: `규제: ${caseState.regType}`, clear: () => { caseState.regType = 'ALL'; document.querySelectorAll('#caseTypePills .pill-btn[data-type]').forEach(b => b.classList.toggle('active', b.dataset.type === 'ALL')); applyCaseFilters(); } });
+      if (caseState.krOnly) chips.push({ label: '🇰🇷 한국 피소만', clear: () => { caseState.krOnly = false; document.getElementById('caseKrToggle').classList.remove('active'); applyCaseFilters(); } });
+      if (caseState.reporting) chips.push({ label: `제소국: ${caseState.reporting}`, clear: () => { caseState.reporting = ''; document.getElementById('cReporting').value = ''; applyCaseFilters(); } });
+      if (caseState.target) chips.push({ label: `피소국: ${caseState.target}`, clear: () => { caseState.target = ''; document.getElementById('cTarget').value = ''; applyCaseFilters(); } });
+      if (caseState.category) chips.push({ label: `품목: ${shortCat(caseState.category)}`, clear: () => { caseState.category = ''; document.getElementById('cCategory').value = ''; applyCaseFilters(); } });
+      if (caseState.status) chips.push({ label: `상태: ${caseState.status}`, clear: () => { caseState.status = ''; document.getElementById('cStatus').value = ''; applyCaseFilters(); } });
+      if (caseState.year) chips.push({ label: `연도: ${caseState.year}`, clear: () => { caseState.year = ''; document.getElementById('cYear').value = ''; applyCaseFilters(); } });
+      if (caseState.search) chips.push({ label: `검색: "${caseState.search}"`, clear: () => { caseState.search = ''; document.getElementById('cSearch').value = ''; applyCaseFilters(); } });
+
+      renderChipsEl('caseActiveChips', chips);
+    }
+
+    function renderChipsEl(elId, chips) {
+      const el = document.getElementById(elId);
+      el.innerHTML = '';
+      chips.forEach(ch => {
+        const span = document.createElement('span');
+        span.className = 'chip';
+        span.innerHTML = `${esc(ch.label)} <button type="button" title="해제">×</button>`;
+        span.querySelector('button').onclick = ch.clear;
+        el.appendChild(span);
+      });
+    }
+
+    function sortCases(key) {
+      if (caseState.sortKey === key) {
+        caseState.sortDir = caseState.sortDir === 'asc' ? 'desc' : 'asc';
+      } else {
+        caseState.sortKey = key;
+        caseState.sortDir = (key === 'ld' || key === 'nc') ? 'desc' : 'asc';
+      }
+      renderCaseTable();
+    }
+
+    function renderCaseTable() {
+      const rows = [...caseState.filtered];
+      const { sortKey, sortDir } = caseState;
+      rows.sort((a, b) => {
+        if (sortKey === 'nc') {
+          return sortDir === 'asc' ? (a.nc - b.nc) : (b.nc - a.nc);
+        }
+        const va = String(a[sortKey] || '');
+        const vb = String(b[sortKey] || '');
+        return sortDir === 'asc' ? va.localeCompare(vb, 'ko') : vb.localeCompare(va, 'ko');
+      });
+
+      document.getElementById('caseFilteredCount').textContent = rows.length.toLocaleString();
+      const pageSize = parseInt(document.getElementById('casePageSize').value, 10) || 50;
+      const totalPages = Math.max(1, Math.ceil(rows.length / pageSize));
+      if (caseState.page > totalPages) caseState.page = totalPages;
+      const start = (caseState.page - 1) * pageSize;
+      const pageRows = rows.slice(start, start + pageSize);
+
+      const tbody = document.getElementById('caseTableBody');
+      if (!pageRows.length) {
+        tbody.innerHTML = `<tr><td colspan="12" class="empty-state">조건에 맞는 사건이 없습니다.</td></tr>`;
+      } else {
+        tbody.innerHTML = pageRows.map((r, idx) => {
+          const globalIdx = start + idx;
+          const targetHtml = r.kr
+            ? `<span class="badge b-kr">🇰🇷 ${esc(r.tc)}</span>`
+            : esc(r.tc || '-');
+          const links = [];
+          if (r.ul && r.ul.toLowerCase().startsWith('http')) {
+            links.push(`<a class="ext-link" href="${esc(r.ul)}" target="_blank" rel="noopener noreferrer">🔗 원문</a>`);
+            links.push(`<a class="ai-link" href="${esc(makeGeminiUrl(r.ul))}" target="_blank" rel="noopener noreferrer">✨ AI요약</a>`);
+          }
+          const dutyPreview = r.dr
+            ? esc(r.dr)
+            : (r.dp && r.dp.length ? `<span style="color:var(--primary);font-weight:600;">${r.dp.length}개 업체</span>` : '-');
+          return `
+            <tr>
+              <td><span class="badge ${regBadgeClass(r.rt)}">${esc(r.rt)}</span></td>
+              <td><strong>${esc(r.rc)}</strong></td>
+              <td>${targetHtml}</td>
+              <td style="white-space:nowrap; font-family:monospace; font-size:12px;">${esc(r.cn || '-')}</td>
+              <td><span class="cat-tag">${esc(shortCat(r.pc))}</span></td>
+              <td class="product-cell">
+                <strong>${esc(r.pk || r.pe || '-')}</strong>
+                ${r.pe && r.pe !== r.pk ? `<span class="product-en">${esc(r.pe)}</span>` : ''}
+              </td>
+              <td style="white-space:nowrap;">${esc(r.ld || r.fd || '-')}</td>
+              <td>
+                <span class="badge ${statusBadgeClass(r.ps)}">${esc(r.ps)}</span>
+                <div style="font-size:11px;color:var(--text-light);margin-top:2px;">${esc(r.sg || '')}</div>
+              </td>
+              <td style="max-width:140px; word-break:break-word; font-size:12px;">${dutyPreview}</td>
+              <td style="text-align:center; font-weight:700; color:var(--primary);">${r.nc}건</td>
+              <td style="white-space:nowrap;">${links.length ? links.join(' ') : '-'}</td>
+              <td><button class="btn btn-sm" onclick="openCaseModal(${globalIdx})">이력/상세</button></td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      window._caseSortedRows = rows;
+      renderPager('casePageInfo', 'casePager', rows.length, start, pageRows.length, caseState.page, totalPages, p => {
+        caseState.page = p;
+        renderCaseTable();
+      });
+    }
+
+    function exportCasesCSV() {
+      const headers = ['규제종류', '제소국', '피소국', '피소국_영문', 'Case#', '품목분류', '제품명', '제품명_영문', '최초시행일', '최신공고일', '조치종료일', '진행상황', '조사단계', '최신조치', '대표관세율', '공고건수', '최신원문URL'];
+      const rows = (window._caseSortedRows || caseState.filtered).map(r => [
+        r.rt, r.rc, r.tc, r.te, r.cn, r.pc, r.pk, r.pe, r.fd, r.ld, r.ed, r.ps, r.st, r.ac, r.dr, r.nc, r.ul
+      ]);
+      downloadCSV('authority_steel_cases_filtered.csv', headers, rows);
+    }
+
+    // ==================== TAB 2: NOTICES LOGIC ====================
+    function toggleNoticeKr() {
+      noticeState.krOnly = !noticeState.krOnly;
+      document.getElementById('noticeKrToggle').classList.toggle('active', noticeState.krOnly);
+      applyNoticeFilters();
+    }
+
+    function applyNoticeFilters() {
+      if (!noticesLoaded) return;
+      const q = noticeState.search.trim().toLowerCase();
+      noticeState.filtered = noticeState.records.filter(r => {
+        if (noticeState.regType !== 'ALL' && r.rt !== noticeState.regType) return false;
+        if (noticeState.status !== 'ALL' && r.ps !== noticeState.status) return false;
+        if (noticeState.krOnly && !r.kr) return false;
+        if (noticeState.reporting && r.rc !== noticeState.reporting) return false;
+        if (noticeState.target && r.tc !== noticeState.target) return false;
+        if (noticeState.category && r.pc !== noticeState.category) return false;
+        if (noticeState.stage && r.sg !== noticeState.stage) return false;
+        if (noticeState.year && r.yr !== noticeState.year) return false;
+        if (q) {
+          const hay = `${r.rc} ${r.tc} ${r.te} ${r.cn} ${r.pk} ${r.pe} ${r.st} ${r.ac} ${r.nt} ${r.dr}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      noticeState.page = 1;
+      renderNoticeAll();
+    }
+
+    function resetNoticeFilters() {
+      noticeState.regType = 'ALL';
+      noticeState.status = 'ALL';
+      noticeState.krOnly = false;
+      noticeState.reporting = '';
+      noticeState.target = '';
+      noticeState.category = '';
+      noticeState.stage = '';
+      noticeState.year = '';
+      noticeState.search = '';
+      document.getElementById('nReporting').value = '';
+      document.getElementById('nTarget').value = '';
+      document.getElementById('nCategory').value = '';
+      document.getElementById('nStage').value = '';
+      document.getElementById('nYear').value = '';
+      document.getElementById('nSearch').value = '';
+      document.getElementById('noticeKrToggle').classList.remove('active');
+      document.querySelectorAll('#noticeTypePills .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.type === 'ALL'));
+      document.querySelectorAll('#noticeStatusPills .pill-btn[data-status]').forEach(b => b.classList.toggle('active', b.dataset.status === 'ALL'));
+      applyNoticeFilters();
+    }
+
+    function drillNotice({ reporting, year }) {
+      if (reporting !== undefined) {
+        noticeState.reporting = noticeState.reporting === reporting ? '' : reporting;
+        document.getElementById('nReporting').value = noticeState.reporting;
+      }
+      if (year !== undefined) {
+        noticeState.year = noticeState.year === year ? '' : year;
+        document.getElementById('nYear').value = noticeState.year;
+      }
+      applyNoticeFilters();
+      document.getElementById('noticeDetailSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderNoticeAll() {
+      renderNoticeKpis();
+      renderNoticeCharts();
+      renderNoticeChips();
+      renderNoticeTable();
+    }
+
+    function renderNoticeKpis() {
+      const rows = noticeState.filtered;
+      const inForce = rows.filter(r => r.ps === '규제중').length;
+      const investigating = rows.filter(r => r.ps === '조사중').length;
+      const withDuty = rows.filter(r => r.dr || (r.dp && r.dp.length)).length;
+      const withUrl = rows.filter(r => r.ul && r.ul.toLowerCase().startsWith('http')).length;
+      const krCnt = rows.filter(r => r.kr).length;
+
+      document.getElementById('noticeKpis').innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">전체 공고 건수</div>
+          <div class="kpi-value">${rows.length.toLocaleString()}</div>
+          <div class="kpi-sub">현재 필터 기준</div>
+        </div>
+        <div class="kpi-card c-teal">
+          <div class="kpi-label">규제중 공고</div>
+          <div class="kpi-value">${inForce.toLocaleString()}</div>
+          <div class="kpi-sub">발효·유지 관련</div>
+        </div>
+        <div class="kpi-card c-blue">
+          <div class="kpi-label">조사중 공고</div>
+          <div class="kpi-value">${investigating.toLocaleString()}</div>
+          <div class="kpi-sub">진행중인 조사</div>
+        </div>
+        <div class="kpi-card c-red">
+          <div class="kpi-label">🇰🇷 한국 피소 공고</div>
+          <div class="kpi-value">${krCnt.toLocaleString()}</div>
+          <div class="kpi-sub">한국 대상 공고</div>
+        </div>
+        <div class="kpi-card c-purple">
+          <div class="kpi-label">관세율 수록</div>
+          <div class="kpi-value">${withDuty.toLocaleString()}</div>
+          <div class="kpi-sub">대표/업체별 관세율</div>
+        </div>
+        <div class="kpi-card c-slate">
+          <div class="kpi-label">원문 링크 제공</div>
+          <div class="kpi-value">${withUrl.toLocaleString()}</div>
+          <div class="kpi-sub">조사기관 공식 URL</div>
+        </div>
+      `;
+    }
+
+    function renderNoticeCharts() {
+      const rows = noticeState.filtered;
+      const cMap = new Map();
+      const yMap = new Map();
+      rows.forEach(r => {
+        if (r.rc) cMap.set(r.rc, (cMap.get(r.rc) || 0) + 1);
+        if (r.yr) yMap.set(r.yr, (yMap.get(r.yr) || 0) + 1);
+      });
+
+      const topC = [...cMap.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12);
+      const maxC = topC[0]?.[1] || 1;
+      document.getElementById('noticeCountryChart').innerHTML = topC.length ? topC.map(([c, cnt]) => {
+        const sel = noticeState.reporting === c ? ' selected' : '';
+        return `
+          <div class="bar-row${sel}" onclick='drillNotice({reporting: ${JSON.stringify(c)}})'>
+            <div class="bar-label">${esc(c)}</div>
+            <div class="bar-track"><div class="bar-seg seg-single" style="width:${(cnt / maxC) * 100}%"></div></div>
+            <div class="bar-count">${cnt.toLocaleString()}</div>
+          </div>
+        `;
+      }).join('') : '<div class="empty-state">데이터가 없습니다.</div>';
+
+      const topY = [...yMap.entries()].sort((a, b) => b[0].localeCompare(a[0])).slice(0, 12);
+      const maxY = Math.max(...topY.map(x => x[1]), 1);
+      document.getElementById('noticeYearChart').innerHTML = topY.length ? topY.map(([y, cnt]) => {
+        const sel = noticeState.year === y ? ' selected' : '';
+        return `
+          <div class="bar-row${sel}" onclick='drillNotice({year: ${JSON.stringify(y)}})'>
+            <div class="bar-label">${esc(y)}년</div>
+            <div class="bar-track"><div class="bar-seg seg-teal" style="width:${(cnt / maxY) * 100}%"></div></div>
+            <div class="bar-count">${cnt.toLocaleString()}</div>
+          </div>
+        `;
+      }).join('') : '<div class="empty-state">데이터가 없습니다.</div>';
+    }
+
+    function renderNoticeChips() {
+      const chips = [];
+      if (noticeState.regType !== 'ALL') chips.push({ label: `규제: ${noticeState.regType}`, clear: () => { noticeState.regType = 'ALL'; document.querySelectorAll('#noticeTypePills .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.type === 'ALL')); applyNoticeFilters(); } });
+      if (noticeState.status !== 'ALL') chips.push({ label: `상태: ${noticeState.status}`, clear: () => { noticeState.status = 'ALL'; document.querySelectorAll('#noticeStatusPills .pill-btn[data-status]').forEach(b => b.classList.toggle('active', b.dataset.status === 'ALL')); applyNoticeFilters(); } });
+      if (noticeState.krOnly) chips.push({ label: '🇰🇷 한국 피소만', clear: () => { noticeState.krOnly = false; document.getElementById('noticeKrToggle').classList.remove('active'); applyNoticeFilters(); } });
+      if (noticeState.reporting) chips.push({ label: `제소국: ${noticeState.reporting}`, clear: () => { noticeState.reporting = ''; document.getElementById('nReporting').value = ''; applyNoticeFilters(); } });
+      if (noticeState.target) chips.push({ label: `피소국: ${noticeState.target}`, clear: () => { noticeState.target = ''; document.getElementById('nTarget').value = ''; applyNoticeFilters(); } });
+      if (noticeState.category) chips.push({ label: `품목: ${shortCat(noticeState.category)}`, clear: () => { noticeState.category = ''; document.getElementById('nCategory').value = ''; applyNoticeFilters(); } });
+      if (noticeState.stage) chips.push({ label: `단계: ${noticeState.stage}`, clear: () => { noticeState.stage = ''; document.getElementById('nStage').value = ''; applyNoticeFilters(); } });
+      if (noticeState.year) chips.push({ label: `연도: ${noticeState.year}`, clear: () => { noticeState.year = ''; document.getElementById('nYear').value = ''; applyNoticeFilters(); } });
+      if (noticeState.search) chips.push({ label: `검색: "${noticeState.search}"`, clear: () => { noticeState.search = ''; document.getElementById('nSearch').value = ''; applyNoticeFilters(); } });
+      renderChipsEl('noticeActiveChips', chips);
+    }
+
+    function sortNotices(key) {
+      if (noticeState.sortKey === key) {
+        noticeState.sortDir = noticeState.sortDir === 'asc' ? 'desc' : 'asc';
+      } else {
+        noticeState.sortKey = key;
+        noticeState.sortDir = key === 'sd' ? 'desc' : 'asc';
+      }
+      renderNoticeTable();
+    }
+
+    function renderNoticeTable() {
+      const rows = [...noticeState.filtered];
+      const { sortKey, sortDir } = noticeState;
+      rows.sort((a, b) => {
+        const va = String(a[sortKey] || '');
+        const vb = String(b[sortKey] || '');
+        return sortDir === 'asc' ? va.localeCompare(vb, 'ko') : vb.localeCompare(va, 'ko');
+      });
+
+      document.getElementById('noticeFilteredCount').textContent = rows.length.toLocaleString();
+      const pageSize = parseInt(document.getElementById('noticePageSize').value, 10) || 50;
+      const totalPages = Math.max(1, Math.ceil(rows.length / pageSize));
+      if (noticeState.page > totalPages) noticeState.page = totalPages;
+      const start = (noticeState.page - 1) * pageSize;
+      const pageRows = rows.slice(start, start + pageSize);
+
+      const tbody = document.getElementById('noticeTableBody');
+      if (!pageRows.length) {
+        tbody.innerHTML = `<tr><td colspan="12" class="empty-state">조건에 맞는 공고가 없습니다.</td></tr>`;
+      } else {
+        tbody.innerHTML = pageRows.map((r, idx) => {
+          const globalIdx = start + idx;
+          const targetHtml = r.kr ? `<span class="badge b-kr">🇰🇷 ${esc(r.tc)}</span>` : esc(r.tc || '-');
+          const hasUrl = r.ul && r.ul.toLowerCase().startsWith('http');
+          const titleShort = r.nt.length > 68 ? r.nt.slice(0, 68) + '…' : r.nt;
+          const dutyPreview = r.dr
+            ? esc(r.dr)
+            : (r.dp && r.dp.length ? `<span style="color:var(--primary);font-weight:600;">${r.dp.length}개 업체</span>` : '-');
+          return `
+            <tr>
+              <td><span class="badge ${regBadgeClass(r.rt)}">${esc(r.rt)}</span></td>
+              <td><strong>${esc(r.rc)}</strong></td>
+              <td>${targetHtml}</td>
+              <td style="white-space:nowrap; font-family:monospace; font-size:12px;">${esc(r.cn || '-')}</td>
+              <td><span class="cat-tag">${esc(shortCat(r.pc))}</span></td>
+              <td class="product-cell">${esc(r.pk || r.pe || '-')}</td>
+              <td style="white-space:nowrap;">${esc(r.sd || '-')}</td>
+              <td style="font-size:12px;">
+                <div><strong>${esc(r.sg || '-')}</strong></div>
+                <div style="font-size:11px;color:var(--text-light);">${esc(r.ac || '')}</div>
+              </td>
+              <td><span class="badge ${statusBadgeClass(r.ps)}">${esc(r.ps)}</span></td>
+              <td style="max-width:130px; word-break:break-word; font-size:12px;">${dutyPreview}</td>
+              <td class="notice-title-cell">
+                <div>${esc(titleShort || '-')}</div>
+                ${hasUrl ? `<div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap;"><a class="ext-link" href="${esc(r.ul)}" target="_blank" rel="noopener noreferrer">🔗 원문</a><a class="ai-link" href="${esc(makeGeminiUrl(r.ul))}" target="_blank" rel="noopener noreferrer">✨ AI요약</a></div>` : ''}
+              </td>
+              <td><button class="btn btn-sm" onclick="openNoticeModal(${globalIdx})">상세</button></td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      window._noticeSortedRows = rows;
+      renderPager('noticePageInfo', 'noticePager', rows.length, start, pageRows.length, noticeState.page, totalPages, p => {
+        noticeState.page = p;
+        renderNoticeTable();
+      });
+    }
+
+    function exportNoticesCSV() {
+      const headers = ['규제종류', '제소국', '피소국', '피소국_영문', 'Case#', '품목분류', '제품명', '제품명_영문', '조치시행일', '조치종료일', '조사단계', '진행상황', '조치', '대표관세율', '공고문', '원문URL'];
+      const rows = (window._noticeSortedRows || noticeState.filtered).map(r => [
+        r.rt, r.rc, r.tc, r.te, r.cn, r.pc, r.pk, r.pe, r.sd, r.ed, r.st, r.ps, r.ac, r.dr, r.nt, r.ul
+      ]);
+      downloadCSV('authority_steel_notices_filtered.csv', headers, rows);
+    }
+
+    // ==================== MODALS ====================
+    async function openCaseModal(idx) {
+      const r = window._caseSortedRows?.[idx];
+      if (!r) return;
+
+      document.getElementById('modalTitle').textContent = `[${r.rt}] ${r.rc} → ${r.tc} (${r.cn || r.pk})`;
+      const hasUrl = r.ul && r.ul.toLowerCase().startsWith('http');
+      const linkHtml = hasUrl
+        ? `<a class="ext-link" href="${esc(r.ul)}" target="_blank" rel="noopener noreferrer">🔗 최신 공고 원문</a> <a class="ai-link" href="${esc(makeGeminiUrl(r.ul))}" target="_blank" rel="noopener noreferrer">✨ Gemini AI 개조식 요약</a>`
+        : '-';
+
+      const fields = [
+        ['규제종류', `${r.rt}${r.rd ? ' (' + r.rd + ')' : ''}`],
+        ['제소국 / 피소국', `${r.rc} → ${r.tc}${r.te ? ' (' + r.te + ')' : ''}`],
+        ['Case#', r.cn],
+        ['품목 분류', r.pc],
+        ['제품명 (국문)', r.pk],
+        ['제품명 (영문)', r.pe],
+        ['진행상황', r.ps],
+        ['최신 조사단계', r.st],
+        ['최신 조치', r.ac],
+        ['최초 시행/개시일', r.fd],
+        ['최신 공고일', r.ld],
+        ['조치 종료일', r.ed],
+        ['대표 관세율', r.dr],
+        ['원문 / AI요약', linkHtml],
+      ];
+
+      document.getElementById('modalBody').innerHTML = fields
+        .filter(([, v]) => v)
+        .map(([k, v]) => `<div class="modal-key">${esc(k)}</div><div class="modal-val">${k === '원문 / AI요약' ? v : esc(v)}</div>`)
+        .join('');
+
+      let extraHtml = '';
+      if (r.dp && r.dp.length) {
+        extraHtml += `
+          <div class="modal-section-title"><span>💰 업체별 관세율 (${r.dp.length}개 대상)</span></div>
+          <div style="max-height:220px; overflow-y:auto;">
+            <table class="mini-table">
+              <thead><tr><th style="width:65%;">부과대상 (업체/구분)</th><th>관세율</th></tr></thead>
+              <tbody>
+                ${r.dp.map(([comp, rate]) => `<tr><td>${esc(comp || '-')}</td><td><strong>${esc(rate || '-')}</strong></td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      extraHtml += `<div class="modal-section-title"><span>📜 사건 공고 타임라인 (${r.nc}건)</span></div><div id="caseTimelineBox" style="color:var(--text-light);font-size:12.5px;">공고 이력 로딩 중...</div>`;
+      document.getElementById('modalExtra').innerHTML = extraHtml;
+      document.getElementById('detailModal').classList.add('open');
+
+      await ensureNoticesLoaded();
+      const history = noticesByCase.get(r.ck) || [];
+      const box = document.getElementById('caseTimelineBox');
+      if (!history.length) {
+        box.innerHTML = '연결된 공고 이력이 없습니다.';
+      } else {
+        box.innerHTML = `
+          <div style="max-height:260px; overflow-y:auto;">
+            <table class="mini-table">
+              <thead><tr><th style="width:92px;">일자</th><th style="width:120px;">단계 / 조치</th><th>공고문</th><th style="width:90px;">관세율</th><th style="width:110px;">링크</th></tr></thead>
+              <tbody>
+                ${history.map(h => {
+                  const ok = h.ul && h.ul.toLowerCase().startsWith('http');
+                  return `
+                    <tr>
+                      <td style="white-space:nowrap;">${esc(h.sd || '-')}</td>
+                      <td><strong>${esc(h.sg || h.st || '-')}</strong><div style="font-size:11px;color:var(--text-light);">${esc(h.ac || '')}</div></td>
+                      <td>${esc(h.nt || '-')}</td>
+                      <td>${esc(h.dr || (h.dp && h.dp.length ? h.dp.length + '개 업체' : '-'))}</td>
+                      <td style="white-space:nowrap;">${ok ? `<a class="ext-link" href="${esc(h.ul)}" target="_blank" rel="noopener noreferrer">원문</a> <a class="ai-link" href="${esc(makeGeminiUrl(h.ul))}" target="_blank" rel="noopener noreferrer">AI</a>` : '-'}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+    }
+
+    function openNoticeModal(idx) {
+      const r = window._noticeSortedRows?.[idx];
+      if (!r) return;
+
+      document.getElementById('modalTitle').textContent = `[공고 상세] ${r.rc} → ${r.tc} (${r.rt})`;
+      const hasUrl = r.ul && r.ul.toLowerCase().startsWith('http');
+      const linkHtml = hasUrl
+        ? `<a class="ext-link" href="${esc(r.ul)}" target="_blank" rel="noopener noreferrer">🔗 공고 원문 열기</a> <a class="ai-link" href="${esc(makeGeminiUrl(r.ul))}" target="_blank" rel="noopener noreferrer">✨ Gemini AI 개조식 요약</a>`
+        : '-';
+
+      const fields = [
+        ['규제종류', `${r.rt}${r.rd ? ' (' + r.rd + ')' : ''}`],
+        ['제소국 / 피소국', `${r.rc} → ${r.tc}${r.te ? ' (' + r.te + ')' : ''}`],
+        ['Case#', r.cn],
+        ['품목 분류', r.pc],
+        ['제품명 (국문)', r.pk],
+        ['제품명 (영문)', r.pe],
+        ['조치시행일', r.sd],
+        ['조치종료일', r.ed],
+        ['조사단계', r.st],
+        ['진행상황', r.ps],
+        ['조치', r.ac],
+        ['대표 관세율', r.dr],
+        ['공고문', r.nt],
+        ['원문 / AI요약', linkHtml],
+      ];
+
+      document.getElementById('modalBody').innerHTML = fields
+        .filter(([, v]) => v)
+        .map(([k, v]) => `<div class="modal-key">${esc(k)}</div><div class="modal-val">${k === '원문 / AI요약' ? v : esc(v)}</div>`)
+        .join('');
+
+      let extraHtml = '';
+      if (r.dp && r.dp.length) {
+        extraHtml += `
+          <div class="modal-section-title"><span>💰 업체별 관세율 (${r.dp.length}개 대상)</span></div>
+          <div style="max-height:260px; overflow-y:auto;">
+            <table class="mini-table">
+              <thead><tr><th style="width:65%;">부과대상 (업체/구분)</th><th>관세율</th></tr></thead>
+              <tbody>
+                ${r.dp.map(([comp, rate]) => `<tr><td>${esc(comp || '-')}</td><td><strong>${esc(rate || '-')}</strong></td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+      document.getElementById('modalExtra').innerHTML = extraHtml;
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('detailModal').classList.remove('open');
+    }
+
+    function renderPager(infoId, pagerId, total, start, shown, page, totalPages, onPage) {
+      document.getElementById(infoId).textContent = total
+        ? `전체 ${total.toLocaleString()}건 중 ${(start + 1).toLocaleString()}–${(start + shown).toLocaleString()} 표시`
+        : '0건';
+
+      const pager = document.getElementById(pagerId);
+      pager.innerHTML = '';
+      if (totalPages <= 1) return;
+
+      const addBtn = (label, target, disabled = false) => {
+        const b = document.createElement('button');
+        b.className = 'btn btn-sm';
+        b.textContent = label;
+        b.disabled = disabled;
+        b.onclick = () => onPage(target);
+        pager.appendChild(b);
+      };
+
+      addBtn('◀ 이전', page - 1, page <= 1);
+      const span = document.createElement('span');
+      span.style.padding = '0 6px';
+      span.textContent = `${page} / ${totalPages}`;
+      pager.appendChild(span);
+      addBtn('다음 ▶', page + 1, page >= totalPages);
+    }
+
+    // ==================== EVENT BINDINGS ====================
+    document.querySelectorAll('#caseTypePills .pill-btn[data-type]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#caseTypePills .pill-btn[data-type]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        caseState.regType = btn.dataset.type;
+        applyCaseFilters();
+      });
+    });
+
+    document.getElementById('cReporting').addEventListener('change', e => { caseState.reporting = e.target.value; applyCaseFilters(); });
+    document.getElementById('cTarget').addEventListener('change', e => { caseState.target = e.target.value; applyCaseFilters(); });
+    document.getElementById('cCategory').addEventListener('change', e => { caseState.category = e.target.value; applyCaseFilters(); });
+    document.getElementById('cStatus').addEventListener('change', e => { caseState.status = e.target.value; applyCaseFilters(); });
+    document.getElementById('cYear').addEventListener('change', e => { caseState.year = e.target.value; applyCaseFilters(); });
+    document.getElementById('cSearch').addEventListener('input', e => { caseState.search = e.target.value; applyCaseFilters(); });
+
+    document.querySelectorAll('#noticeTypePills .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#noticeTypePills .pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        noticeState.regType = btn.dataset.type;
+        applyNoticeFilters();
+      });
+    });
+
+    document.querySelectorAll('#noticeStatusPills .pill-btn[data-status]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#noticeStatusPills .pill-btn[data-status]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        noticeState.status = btn.dataset.status;
+        applyNoticeFilters();
+      });
+    });
+
+    document.getElementById('nReporting').addEventListener('change', e => { noticeState.reporting = e.target.value; applyNoticeFilters(); });
+    document.getElementById('nTarget').addEventListener('change', e => { noticeState.target = e.target.value; applyNoticeFilters(); });
+    document.getElementById('nCategory').addEventListener('change', e => { noticeState.category = e.target.value; applyNoticeFilters(); });
+    document.getElementById('nStage').addEventListener('change', e => { noticeState.stage = e.target.value; applyNoticeFilters(); });
+    document.getElementById('nYear').addEventListener('change', e => { noticeState.year = e.target.value; applyNoticeFilters(); });
+    document.getElementById('nSearch').addEventListener('input', e => { noticeState.search = e.target.value; applyNoticeFilters(); });
+
+    window.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    // Start
+    initData();
+  </script>
 </body>
 </html>

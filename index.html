@@ -347,15 +347,13 @@
             <span class="card-arrow">→</span>
           </a>
 
-          <a class="menu-card placeholder-card" href="./authority-remedy.html">
+          <a class="menu-card" href="./authority-remedy.html">
             <div class="card-left">
               <div class="card-emoji">🏛️</div>
               <div class="card-info">
-                <h3>조사기관 무역구제 정보 <span class="pill pill-amber">구축 예정 (공간 마련)</span></h3>
-                <p>주요국 무역구제 조사기관(US DOC/ITC, EU, CBSA, ADC, DGTR 등) 스크래핑 데이터 연동 예정</p>
-                <div class="card-meta">
-                  <span class="pill">다음 단계 연동용 페이지</span>
-                </div>
+                <h3>조사기관 무역구제 정보 <span class="pill pill-teal">사용 가능</span></h3>
+                <p>주요 21개국 조사기관 철강 무역구제(AD/CVD/SG/AC/TRQ) 사건·공고·업체별 관세율 및 원문/AI요약</p>
+                <div class="card-meta" id="authorityMeta"></div>
               </div>
             </div>
             <span class="card-arrow">→</span>
@@ -398,6 +396,19 @@
             `<span class="pill">포탈 ${Number(m.portalTotal).toLocaleString()}건</span>` +
             `<span class="pill">세미애뉴얼 ${Number(m.semiannualTotal).toLocaleString()}건</span>`;
           heroParts.push(`WTO 기준: ${m.portalDate}`);
+        }
+      } catch (e) {}
+
+      try {
+        const aRes = await fetch('./data/authority_meta.json?v=' + Date.now());
+        if (aRes.ok) {
+          const a = await aRes.json();
+          document.getElementById('authorityMeta').innerHTML =
+            `<span class="pill">기준일: ${a.fileDate}</span>` +
+            `<span class="pill">${a.countryCount}개국 · 사건 ${Number(a.totalCases).toLocaleString()}건</span>` +
+            `<span class="pill">공고 ${Number(a.totalNotices).toLocaleString()}건</span>` +
+            `<span class="pill">🇰🇷 한국 피소 ${Number(a.koreaTargetCases).toLocaleString()}건</span>`;
+          heroParts.push(`조사기관 기준: ${a.fileDate}`);
         }
       } catch (e) {}
 
