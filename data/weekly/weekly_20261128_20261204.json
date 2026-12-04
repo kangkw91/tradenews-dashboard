@@ -3,9 +3,9 @@
   "title": "주간 핵심 뉴스 (2026-11-28 ~ 2026-12-04)",
   "start_date": "20261128",
   "end_date": "20261204",
-  "published_at": "2026-12-04 15:44 KST",
+  "published_at": "2026-12-04 15:51 KST",
   "editor_note": "",
-  "count": 38,
+  "count": 40,
   "items": [
     {
       "id": 8,
@@ -94,6 +94,27 @@
       "crawl_date": "20261204"
     },
     {
+      "id": 267,
+      "tab": "조사기관 공고",
+      "source": "조사기관 공고",
+      "category": "무역구제",
+      "keywords": [
+        "최종판정"
+      ],
+      "outlet": "미국 조사기관",
+      "date": "2026-12-02",
+      "title": "[미국 AD · 최종판정] 스테인리스 코일 후판 (대상: 대만)",
+      "orig_title": "Certain Stainless Steel Plate in Coils From Taiwan: Final Results of Antidumping Duty Administrative Review; 2024-2025",
+      "summary": "Case#: A-583-830 | 조치: 최종판정 의결 | 관세율: 25.01% | 공고: Certain Stainless Steel Plate in Coils From Taiwan: Final Results of Antidumping Duty Administrative Review; 2024-2025",
+      "dup_note": "",
+      "dup_articles": [],
+      "importance": "상",
+      "importance_reason": "미 상무부 반덤핑 최종판정 관세율 부과 공식 공고",
+      "url": "https://www.federalregister.gov/documents/2026/12/02/2026-24376/certain-stainless-steel-plate-in-coils-from-taiwan-final-results-of-antidumping-duty-administrative",
+      "gemini_url": "https://www.google.com/search?udm=50&q=%EB%8B%A4%EC%9D%8C%20%EB%AC%B4%EC%97%AD%EA%B5%AC%EC%A0%9C%20%EC%A1%B0%EC%82%AC%EA%B8%B0%EA%B4%80%20%EA%B3%B5%EA%B3%A0%EB%AC%B8%EC%9D%84%20%ED%95%9C%EA%B5%AD%EC%96%B4%EB%A1%9C%20%EB%B6%84%EC%84%9D%ED%95%98%EC%97%AC%20%EC%95%84%EB%9E%98%20%ED%95%AD%EB%AA%A9%EB%B3%84%EB%A1%9C%20%EC%A0%95%EB%A6%AC%ED%95%B4%EC%A4%98%20%28%EB%AA%85%EC%8B%9C%EB%90%98%EC%A7%80%20%EC%95%8A%EC%9D%80%20%ED%95%AD%EB%AA%A9%EC%9D%80%20%27%EB%AA%85%EC%8B%9C%20%EC%97%86%EC%9D%8C%27%20%ED%91%9C%EA%B8%B0%29%3A%201%29%20%EB%8C%80%EC%83%81%20%ED%92%88%EB%AA%A9%28HS%EC%BD%94%EB%93%9C%20%ED%8F%AC%ED%95%A8%29%202%29%20%ED%92%88%EB%AA%A9%20%EC%A0%9C%EC%99%B8%203%29%20%ED%94%BC%EC%86%8C%20%EA%B5%AD%EA%B0%80%204%29%20%EB%8C%80%EC%83%81%20%EA%B8%B0%EA%B0%84%28%EC%A1%B0%EC%82%AC%EA%B8%B0%EA%B0%84/POI%29%205%29%20%EC%A3%BC%EC%9A%94%20%EC%9D%BC%EC%A0%95%28%EC%A7%88%EC%9D%98%EC%84%9C%C2%B7%EC%98%88%EB%B9%84%ED%8C%90%EC%A0%95%C2%B7%EC%B5%9C%EC%A2%85%ED%8C%90%EC%A0%95%20%EB%93%B1%29%206%29%20%EC%A0%9C%EC%86%8C%EC%9E%90%20%EC%A3%BC%EC%9E%A5%20%EB%A7%88%EC%A7%84/%EA%B4%80%EC%84%B8%EC%9C%A8%28%EB%8D%A4%ED%95%91%EB%A7%88%EC%A7%84%C2%B7%EC%83%81%EA%B3%84%EA%B4%80%EC%84%B8%EC%9C%A8%29%20%7C%20%EA%B3%B5%EA%B3%A0%3A%20Certain%20Stainless%20Steel%20Plate%20in%20Coils%20From%20Taiwan%3A%20Final%20Results%20of%20Antidumping%20Duty%20Administrative%20Review%3B%202024-2025%20https%3A//www.federalregister.gov/documents/2026/12/02/2026-24376/certain-stainless-steel-plate-in-coils-from-taiwan-final-results-of-antidumping-duty-administrative",
+      "crawl_date": "20261204"
+    },
+    {
       "id": 268,
       "tab": "조사기관 공고",
       "source": "조사기관 공고",
@@ -112,6 +133,27 @@
       "importance_reason": "브라질의 수입 금속시트 반덤핑 최종판정 부과 공고",
       "url": "https://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=01/12/2026&jornal=515&pagina=35&totalArquivos=227",
       "gemini_url": "https://www.google.com/search?udm=50&q=%EB%8B%A4%EC%9D%8C%20%EB%AC%B4%EC%97%AD%EA%B5%AC%EC%A0%9C%20%EC%A1%B0%EC%82%AC%EA%B8%B0%EA%B4%80%20%EA%B3%B5%EA%B3%A0%EB%AC%B8%EC%9D%84%20%ED%95%9C%EA%B5%AD%EC%96%B4%EB%A1%9C%20%EB%B6%84%EC%84%9D%ED%95%98%EC%97%AC%20%EC%95%84%EB%9E%98%20%ED%95%AD%EB%AA%A9%EB%B3%84%EB%A1%9C%20%EC%A0%95%EB%A6%AC%ED%95%B4%EC%A4%98%20%28%EB%AA%85%EC%8B%9C%EB%90%98%EC%A7%80%20%EC%95%8A%EC%9D%80%20%ED%95%AD%EB%AA%A9%EC%9D%80%20%27%EB%AA%85%EC%8B%9C%20%EC%97%86%EC%9D%8C%27%20%ED%91%9C%EA%B8%B0%29%3A%201%29%20%EB%8C%80%EC%83%81%20%ED%92%88%EB%AA%A9%28HS%EC%BD%94%EB%93%9C%20%ED%8F%AC%ED%95%A8%29%202%29%20%ED%92%88%EB%AA%A9%20%EC%A0%9C%EC%99%B8%203%29%20%ED%94%BC%EC%86%8C%20%EA%B5%AD%EA%B0%80%204%29%20%EB%8C%80%EC%83%81%20%EA%B8%B0%EA%B0%84%28%EC%A1%B0%EC%82%AC%EA%B8%B0%EA%B0%84/POI%29%205%29%20%EC%A3%BC%EC%9A%94%20%EC%9D%BC%EC%A0%95%28%EC%A7%88%EC%9D%98%EC%84%9C%C2%B7%EC%98%88%EB%B9%84%ED%8C%90%EC%A0%95%C2%B7%EC%B5%9C%EC%A2%85%ED%8C%90%EC%A0%95%20%EB%93%B1%29%206%29%20%EC%A0%9C%EC%86%8C%EC%9E%90%20%EC%A3%BC%EC%9E%A5%20%EB%A7%88%EC%A7%84/%EA%B4%80%EC%84%B8%EC%9C%A8%28%EB%8D%A4%ED%95%91%EB%A7%88%EC%A7%84%C2%B7%EC%83%81%EA%B3%84%EA%B4%80%EC%84%B8%EC%9C%A8%29%20%7C%20%EA%B3%B5%EA%B3%A0%3A%20GECEX%20RESOLUTION%20No.%20989%2C%20OF%20NOVEMBER%2027%2C%202026%20-%20DOU%20of%2012/01/2026%20-%20Applies%20definitive%20anti-dumping%20duty%2C%20for%20a%20period%20%20https%3A//pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp%3Fdata%3D01/12/2026%26jornal%3D515%26pagina%3D35%26totalArquivos%3D227",
+      "crawl_date": "20261204"
+    },
+    {
+      "id": 269,
+      "tab": "조사기관 공고",
+      "source": "조사기관 공고",
+      "category": "무역구제",
+      "keywords": [
+        "잠정조치"
+      ],
+      "outlet": "미국 조사기관",
+      "date": "2026-11-30",
+      "title": "[미국 AD · 잠정조치] 스테인리스 스틸바 (대상: 인도)",
+      "orig_title": "Stainless Steel Bar From India: Preliminary Results and Rescission of Antidumping Duty Administrative Review, in Part; 2024-2025; Correction",
+      "summary": "Case#: A-533-810 | 조치: 예비판정 | 공고: Stainless Steel Bar From India: Preliminary Results and Rescission of Antidumping Duty Administrative Review, in Part; 2024-2025; Correction",
+      "dup_note": "",
+      "dup_articles": [],
+      "importance": "상",
+      "importance_reason": "미국 스테인리스 스틸바 반덤핑 잠정조치(예비) 공고",
+      "url": "https://www.federalregister.gov/documents/2026/11/30/2026-24181/stainless-steel-bar-from-india-preliminary-results-and-rescission-of-antidumping-duty-administrative",
+      "gemini_url": "https://www.google.com/search?udm=50&q=%EB%8B%A4%EC%9D%8C%20%EB%AC%B4%EC%97%AD%EA%B5%AC%EC%A0%9C%20%EC%A1%B0%EC%82%AC%EA%B8%B0%EA%B4%80%20%EA%B3%B5%EA%B3%A0%EB%AC%B8%EC%9D%84%20%ED%95%9C%EA%B5%AD%EC%96%B4%EB%A1%9C%20%EB%B6%84%EC%84%9D%ED%95%98%EC%97%AC%20%EC%95%84%EB%9E%98%20%ED%95%AD%EB%AA%A9%EB%B3%84%EB%A1%9C%20%EC%A0%95%EB%A6%AC%ED%95%B4%EC%A4%98%20%28%EB%AA%85%EC%8B%9C%EB%90%98%EC%A7%80%20%EC%95%8A%EC%9D%80%20%ED%95%AD%EB%AA%A9%EC%9D%80%20%27%EB%AA%85%EC%8B%9C%20%EC%97%86%EC%9D%8C%27%20%ED%91%9C%EA%B8%B0%29%3A%201%29%20%EB%8C%80%EC%83%81%20%ED%92%88%EB%AA%A9%28HS%EC%BD%94%EB%93%9C%20%ED%8F%AC%ED%95%A8%29%202%29%20%ED%92%88%EB%AA%A9%20%EC%A0%9C%EC%99%B8%203%29%20%ED%94%BC%EC%86%8C%20%EA%B5%AD%EA%B0%80%204%29%20%EB%8C%80%EC%83%81%20%EA%B8%B0%EA%B0%84%28%EC%A1%B0%EC%82%AC%EA%B8%B0%EA%B0%84/POI%29%205%29%20%EC%A3%BC%EC%9A%94%20%EC%9D%BC%EC%A0%95%28%EC%A7%88%EC%9D%98%EC%84%9C%C2%B7%EC%98%88%EB%B9%84%ED%8C%90%EC%A0%95%C2%B7%EC%B5%9C%EC%A2%85%ED%8C%90%EC%A0%95%20%EB%93%B1%29%206%29%20%EC%A0%9C%EC%86%8C%EC%9E%90%20%EC%A3%BC%EC%9E%A5%20%EB%A7%88%EC%A7%84/%EA%B4%80%EC%84%B8%EC%9C%A8%28%EB%8D%A4%ED%95%91%EB%A7%88%EC%A7%84%C2%B7%EC%83%81%EA%B3%84%EA%B4%80%EC%84%B8%EC%9C%A8%29%20%7C%20%EA%B3%B5%EA%B3%A0%3A%20Stainless%20Steel%20Bar%20From%20India%3A%20Preliminary%20Results%20and%20Rescission%20of%20Antidumping%20Duty%20Administrative%20Review%2C%20in%20Part%3B%202%20https%3A//www.federalregister.gov/documents/2026/11/30/2026-24181/stainless-steel-bar-from-india-preliminary-results-and-rescission-of-antidumping-duty-administrative",
       "crawl_date": "20261204"
     },
     {
