@@ -87,6 +87,9 @@
   }
   .pill:hover { background:#e2e8f0; }
   .pill.active { background:var(--primary); border-color:var(--primary); color:#fff; }
+  .pill.kr-toggle { background:#fef2f2; border-color:#fca5a5; color:#b91c1c; }
+  .pill.kr-toggle:hover { background:#fee2e2; }
+  .pill.kr-toggle.active { background:#dc2626; border-color:#dc2626; color:#fff; }
   .pill.zero { opacity:.45; }
   .search-input {
     flex:1; min-width:220px; padding:7px 12px; border:1px solid #cbd5e1; border-radius:8px;
@@ -175,7 +178,7 @@
       <span class="ctrl-lbl">품목/대상</span>
       <button class="pill active" id="btnAllProd" onclick="setScopeFilter('ALL')">전체 품목</button>
       <button class="pill" id="btnSteelOnly" onclick="setScopeFilter('STEEL')">🔩 철강 품목만</button>
-      <button class="pill" id="btnKrOnly" onclick="setScopeFilter('KR')">🇰🇷 한국 피소만</button>
+      <button class="pill kr-toggle" id="btnKrOnly" onclick="toggleKrOnly()">🇰🇷 한국 피소만</button>
       <input class="search-input" id="searchInput" type="search" placeholder="품목명, 피소국, 사건번호(Case#), 공고문 검색..." oninput="render()" />
     </div>
     <div class="ctrl-row" id="eventPills"></div>
@@ -194,6 +197,7 @@ const COUNTRY_SUMMARY = [];
 const AI_SUMMARY = [{"title": "1. 전체 주간 동향", "body": "금주 글로벌 무역구제 시장은 철강 품목을 중심으로 미국, 브라질, 태국 등 주요국에서 반덤핑(AD) 연례재심, 원심 및 일몰재심 공고가 동시다발적으로 진행되었습니다. 특히 미국 상무부는 대만산 스테인리스 코일 후판에 대해 25.01%의 높은 최종 관세율을 부과한 반면, 독일산 탄소·합금강 정척 후판에 대해서는 0.00%의 최종 판정을 내려 대상국별 맞춤형 대응의 중요성을 시사했습니다."}, {"title": "2. 철강·한국 피소 핵심 이슈", "body": "금주 한국산 제품에 대한 직접적인 피소 공고는 부재했으나, 아시아 역내 및 주요 경쟁국을 겨냥한 고강도 무역구제 조치가 이어졌습니다. 태국이 베트남산 열연강판에 대한 AD 일몰재심에 착수하였고, 미국은 인도산 스테인리스 스틸바 잠정조치 및 브라질은 독일산 탄소강 금속 시트에 원심 최종판정을 부과하는 등 글로벌 철강 공급망 전반으로 규제가 확산되는 양상을 보였습니다."}, {"title": "3. 대응 시사점", "body": "주요국의 연례재심 및 일몰재심 공고가 상시화됨에 따라 당사국 철강·무역 업계는 덤핑방지관세 마진율 변동 리스크에 선제적으로 대비해야 합니다. 포스코 그룹 등 수출 기업은 미국의 대만·독일 사례와 같이 판정 결과가 극명하게 갈리는 점에 주목하여, 철저한 가격 소명 자료 준비와 함께 글로벌 철강 시장의 규제 동향 모니터링을 강화해야 할 것입니다."}];
 
 let selScope = 'ALL';
+let krOnly = false;
 let selEvent = 'ALL';
 let selCountry = 'ALL';
 let summaryCollapsed = false;
@@ -206,7 +210,12 @@ function setScopeFilter(v) {
   selScope = v;
   document.getElementById('btnAllProd').classList.toggle('active', v === 'ALL');
   document.getElementById('btnSteelOnly').classList.toggle('active', v === 'STEEL');
-  document.getElementById('btnKrOnly').classList.toggle('active', v === 'KR');
+  render();
+}
+
+function toggleKrOnly() {
+  krOnly = !krOnly;
+  document.getElementById('btnKrOnly').classList.toggle('active', krOnly);
   render();
 }
 
@@ -300,7 +309,7 @@ function render() {
   const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
   const filtered = ITEMS.filter(x => {
     if (selScope === 'STEEL' && !x.is_steel) return false;
-    if (selScope === 'KR' && !x.is_korea_target) return false;
+    if (krOnly && !x.is_korea_target) return false;
     if (selEvent !== 'ALL' && x.event !== selEvent) return false;
     if (selCountry !== 'ALL' && x.country !== selCountry) return false;
     if (q) {

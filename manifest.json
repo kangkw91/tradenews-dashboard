@@ -1,6 +1,6 @@
 {
-  "name": "일간 뉴스 대시보드",
-  "short_name": "통상뉴스",
+  "name": "철강 통상 통합 대시보드",
+  "short_name": "철강통상",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#f2f5f9",
