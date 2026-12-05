@@ -496,6 +496,25 @@
       color: var(--light);
       margin-top: 8px;
     }
+    .disclaimer-box {
+      margin-top: 24px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--light);
+      line-height: 1.65;
+    }
+    .disclaimer-box strong { color: var(--muted); }
+    .disclaimer-box .en {
+      display: block;
+      margin-top: 4px;
+      font-size: 11px;
+      color: #94a3b8;
+      font-style: italic;
+    }
   </style>
 </head>
 <body>
@@ -904,6 +923,11 @@
         </div>
       </div>
     </section>
+
+    <footer class="disclaimer-box">
+      <strong>※ 면책 고지 (Disclaimer):</strong> 본 대시보드의 모든 정보는 공개된(Public) 자료를 가공하여 참고용으로 제공되며, 정보의 정확성·최신성을 보증하지 않고 어떠한 법적 책임도 지지 않습니다.
+      <span class="en">All information presented herein is compiled from publicly available sources for reference purposes only, without any warranty of accuracy or completeness and without any legal liability.</span>
+    </footer>
   </main>
 
   <script>
