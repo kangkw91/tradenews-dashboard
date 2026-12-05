@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EU TRQ 쿼터 소진현황 대시보드</title>
+  <title>EU TRQ 소진현황</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#163a5f" />
@@ -462,7 +462,7 @@
       <div class="hero-left">
         <a class="home-btn" href="./index.html">🏠 홈</a>
         <div>
-          <h1>🇪🇺 EU TRQ 쿼터 소진현황 대시보드</h1>
+          <h1>🇪🇺 EU TRQ 소진현황</h1>
           <div class="hero-sub" id="heroSub">데이터 로딩 중...</div>
         </div>
       </div>
@@ -538,7 +538,7 @@
             <p class="card-desc">TRQ 연도(3Q 시작 ~ 2Q 종료) 기준 · 점선은 당기 시간 경과율(%)을 나타냅니다.</p>
           </div>
           <div class="filter-bar" style="margin:0">
-            <button class="chip active" id="ovChartMajorBtn" onclick="setOvChartMode('major')">주요 판재·STS (15개)</button>
+            <button class="chip active" id="ovChartMajorBtn" onclick="setOvChartMode('major')">주요 판재·STS (12개)</button>
             <button class="chip" id="ovChartAllBtn" onclick="setOvChartMode('all')">전 품목 보기</button>
           </div>
         </div>
@@ -772,7 +772,7 @@
       '#db2777', '#0284c7', '#16a34a', '#ea580c', '#4f46e5',
       '#0d9488', '#be123c'
     ];
-    const MAJOR_CODES = new Set(['1A', '1B', '2', '3B', '4A', '4B', '5', '6', '7', '8', '9', '10', '16', '17', '26']);
+    const MAJOR_CODES = new Set(['1A', '2', '3B', '4A', '4B', '5', '6', '7', '8', '9', '10', '16']);
     const KOREA_CORE = new Set(['1A', '2', '3B', '4A', '4B', '5', '7', '9']);
 
     const fmtNum = n => Number(n || 0).toLocaleString('ko-KR');

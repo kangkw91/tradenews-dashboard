@@ -22,6 +22,8 @@
       --news-soft: #eff6ff;
       --remedy-accent: #0f766e;
       --remedy-soft: #f0fdfa;
+      --quota-accent: #4f46e5;
+      --quota-soft: #eef2ff;
       --radius: 16px;
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
       --shadow-hover: 0 10px 26px rgba(15, 23, 42, 0.12);
@@ -112,6 +114,15 @@
     }
     .section-box.news-box { border-top: 4px solid var(--news-accent); }
     .section-box.remedy-box { border-top: 4px solid var(--remedy-accent); }
+    .section-box.quota-box { border-top: 4px solid var(--quota-accent); grid-column: 1 / -1; }
+    .quota-box .card-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 900px) {
+      .quota-box .card-list { grid-template-columns: 1fr; }
+    }
 
     .section-header {
       display: flex;
@@ -138,6 +149,7 @@
     }
     .news-box .section-icon { background: var(--news-soft); }
     .remedy-box .section-icon { background: var(--remedy-soft); }
+    .quota-box .section-icon { background: var(--quota-soft); }
 
     .section-title h2 {
       margin: 0;
@@ -178,6 +190,9 @@
     }
     .remedy-box .menu-card:hover {
       border-color: #5eead4;
+    }
+    .quota-box .menu-card:hover {
+      border-color: #a5b4fc;
     }
     .menu-card.placeholder-card {
       background: #fafafa;
@@ -235,6 +250,7 @@
     }
     .pill-blue { background: #dbeafe; color: #1d4ed8; }
     .pill-teal { background: #ccfbf1; color: #0f766e; }
+    .pill-indigo { background: #e0e7ff; color: #4338ca; }
     .pill-amber { background: #fef3c7; color: #92400e; }
 
     .card-arrow {
@@ -250,6 +266,9 @@
     }
     .remedy-box .menu-card:hover .card-arrow {
       color: var(--remedy-accent);
+    }
+    .quota-box .menu-card:hover .card-arrow {
+      color: var(--quota-accent);
     }
 
     .footer-note {
@@ -361,18 +380,47 @@
             </div>
             <span class="card-arrow">→</span>
           </a>
+        </div>
+      </section>
 
+      <!-- 3. 쿼터 관리 대시보드 -->
+      <section class="section-box quota-box">
+        <div class="section-header">
+          <div class="section-title">
+            <div class="section-icon">📦</div>
+            <div>
+              <h2>쿼터 관리 대시보드</h2>
+              <span>EU · UK 철강 세이프가드 TRQ 분기·누적 소진현황 및 한국·해외법인 추적</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-list">
           <a class="menu-card" href="./eu-trq.html">
             <div class="card-left">
               <div class="card-emoji">🇪🇺</div>
               <div class="card-info">
-                <h3>EU TRQ 쿼터 소진현황 <span class="pill pill-teal">신규</span></h3>
+                <h3>EU TRQ 소진현황 <span class="pill pill-indigo">사용 가능</span></h3>
                 <p>EU 세이프가드 당기·누적(3Q~2Q) 쿼터 소진 비교, 소진완료 워치리스트, 한국 및 포스코 해외생산법인 소진 경과</p>
                 <div class="card-meta" id="euTrqMeta"></div>
               </div>
             </div>
             <span class="card-arrow">→</span>
           </a>
+
+          <div class="menu-card placeholder-card" aria-disabled="true">
+            <div class="card-left">
+              <div class="card-emoji">🇬🇧</div>
+              <div class="card-info">
+                <h3>UK TRQ 소진현황 <span class="pill">구축 예정</span></h3>
+                <p>영국 세이프가드 TRQ 분기·누적 소진현황, 소진완료 하이라이트 및 한국·해외법인 추이 모니터링 (연동 준비 중)</p>
+                <div class="card-meta">
+                  <span class="pill">UK_TRQ_Bot 연동 예정</span>
+                </div>
+              </div>
+            </div>
+            <span class="card-arrow" style="opacity:0.4">⋯</span>
+          </div>
         </div>
       </section>
     </div>
