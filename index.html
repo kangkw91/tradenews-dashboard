@@ -361,6 +361,18 @@
             </div>
             <span class="card-arrow">→</span>
           </a>
+
+          <a class="menu-card" href="./eu-trq.html">
+            <div class="card-left">
+              <div class="card-emoji">🇪🇺</div>
+              <div class="card-info">
+                <h3>EU TRQ 쿼터 소진현황 <span class="pill pill-teal">신규</span></h3>
+                <p>EU 세이프가드 당기·누적(3Q~2Q) 쿼터 소진 비교, 소진완료 워치리스트, 한국 및 포스코 해외생산법인 소진 경과</p>
+                <div class="card-meta" id="euTrqMeta"></div>
+              </div>
+            </div>
+            <span class="card-arrow">→</span>
+          </a>
         </div>
       </section>
     </div>
@@ -420,6 +432,18 @@
             `<span class="pill">공고 ${Number(a.totalNotices).toLocaleString()}건</span>` +
             `<span class="pill">🇰🇷 한국 피소 ${Number(a.koreaTargetCases).toLocaleString()}건</span>`;
           heroParts.push(`조사기관 기준: ${a.fileDate}`);
+        }
+      } catch (e) {}
+
+      try {
+        const tRes = await fetch('./data/eu_trq/eu_trq_meta.json?v=' + Date.now());
+        if (tRes.ok) {
+          const t = await tRes.json();
+          document.getElementById('euTrqMeta').innerHTML =
+            `<span class="pill">기준일: ${t.latestDate}</span>` +
+            `<span class="pill pill-teal">${t.activeQuarter} ${t.currRate}% (누적 ${t.cumRate}%)</span>` +
+            `<span class="pill pill-amber">🔴 소진완료 ${t.exhaustedCount}건</span>`;
+          heroParts.push(`EU TRQ 기준: ${t.latestDate}`);
         }
       } catch (e) {}
 
