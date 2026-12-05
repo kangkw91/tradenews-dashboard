@@ -408,19 +408,17 @@
             <span class="card-arrow">→</span>
           </a>
 
-          <div class="menu-card placeholder-card" aria-disabled="true">
+          <a class="menu-card" href="./uk-trq.html">
             <div class="card-left">
               <div class="card-emoji">🇬🇧</div>
               <div class="card-info">
-                <h3>UK TRQ 소진현황 <span class="pill">구축 예정</span></h3>
-                <p>영국 세이프가드 TRQ 분기·누적 소진현황, 소진완료 하이라이트 및 한국·해외법인 추이 모니터링 (연동 준비 중)</p>
-                <div class="card-meta">
-                  <span class="pill">UK_TRQ_Bot 연동 예정</span>
-                </div>
+                <h3>UK TRQ 소진현황 <span class="pill pill-indigo">사용 가능</span></h3>
+                <p>영국 세이프가드 당기·누적(3Q~2Q) 쿼터 소진 비교, 국가·제품별 조회, 소진완료 워치리스트 및 한국·해외법인 추적</p>
+                <div class="card-meta" id="ukTrqMeta"></div>
               </div>
             </div>
-            <span class="card-arrow" style="opacity:0.4">⋯</span>
-          </div>
+            <span class="card-arrow">→</span>
+          </a>
         </div>
       </section>
     </div>
@@ -492,6 +490,18 @@
             `<span class="pill pill-teal">${t.activeQuarter} ${t.currRate}% (누적 ${t.cumRate}%)</span>` +
             `<span class="pill pill-amber">🔴 소진완료 ${t.exhaustedCount}건</span>`;
           heroParts.push(`EU TRQ 기준: ${t.latestDate}`);
+        }
+      } catch (e) {}
+
+      try {
+        const uRes = await fetch('./data/uk_trq/uk_trq_meta.json?v=' + Date.now());
+        if (uRes.ok) {
+          const u = await uRes.json();
+          document.getElementById('ukTrqMeta').innerHTML =
+            `<span class="pill">기준일: ${u.latestDate}</span>` +
+            `<span class="pill pill-indigo">${u.activeQuarter} ${u.currRate}% (누적 ${u.cumRate}%)</span>` +
+            `<span class="pill pill-amber">🔴 소진완료 ${u.exhaustedCount}건</span>`;
+          heroParts.push(`UK TRQ 기준: ${u.latestDate}`);
         }
       } catch (e) {}
 
