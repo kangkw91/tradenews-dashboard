@@ -255,7 +255,7 @@
     <div class="topbar-row">
       <div class="brand">
         <h1>⭐ 주간 핵심 뉴스 대시보드</h1>
-        <div class="sub" id="subHeader">일간 대시보드 별표(★) 기사 주간 모음 및 공유 발행</div>
+        <div class="sub" id="subHeader">일간 대시보드 북마크(★) 기사 주간 모음 및 공유 발행</div>
       </div>
       <div class="nav-links">
         <a class="nav-switch-btn" href="./index.html" title="통합 대시보드 초화면으로 이동">🏠 홈</a>
@@ -271,7 +271,7 @@
         <span class="mode-badge" id="publishedCountBadge">0</span>
       </button>
       <button class="mode-btn" id="modeLocalBtn" data-mode="local">
-        <span>⭐ 내 별표 모음 (실시간)</span>
+        <span>⭐ 내 북마크 모음 (실시간)</span>
         <span class="mode-badge" id="localCountBadge">0</span>
       </button>
     </div>
@@ -299,7 +299,7 @@
   <!-- 발행된 주간호 배너 -->
   <section class="edition-banner" id="editionBanner" style="display:none;"></section>
 
-  <!-- [모드 2] 내 별표 기간 선택 컨트롤 -->
+  <!-- [모드 2] 내 북마크 기간 선택 컨트롤 -->
   <section class="panel" id="localPanel" style="display:none;">
     <div class="panel-row">
       <div class="panel-left">
@@ -344,7 +344,7 @@
   <!-- 탭 필터 + 검색 -->
   <div class="tab-filter-row" id="tabFilterRow"></div>
   <div class="toolbar">
-    <input id="searchInput" class="search" type="search" placeholder="별표 기사 제목, 요약, 언론사, 키워드 검색..." />
+    <input id="searchInput" class="search" type="search" placeholder="북마크 기사 제목, 요약, 언론사, 키워드 검색..." />
     <select id="sortSelect" class="select-box" aria-label="정렬 기준">
       <option value="tab_imp">탭·중요도순</option>
       <option value="date_desc">최신 날짜순</option>
@@ -502,7 +502,19 @@ async function loadLocalStarredItems() {
   }
   localItems = picked;
   document.getElementById('localCountBadge').textContent = String(localItems.length);
-  loadInfo.textContent = `${fmtDate(localStartDate)} ~ ${fmtDate(localEndDate)} (${targetDates.length}일치 스캔 완료)`;
+  const totalBm = bookmarks.size;
+  const unmatchedCnt = Math.max(0, totalBm - localItems.length);
+  if (unmatchedCnt > 0) {
+    loadInfo.innerHTML =
+      `${fmtDate(localStartDate)} ~ ${fmtDate(localEndDate)} (${targetDates.length}일치) · ` +
+      `브라우저 북마크 <b>${totalBm}건</b> 중 기간 내 매칭 <b>${localItems.length}건</b> ` +
+      `<span style="color:#d97706;font-weight:700;">(기간 외/미매칭 ${unmatchedCnt}건)</span> ` +
+      `<button type="button" id="btnCleanOrphanBm" style="margin-left:4px;border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:6px;padding:2px 7px;font-size:11px;font-weight:700;cursor:pointer;" title="전체 보관 일자(dates.json) 중 어디에도 없는 삭제된 기사 북마크만 안전하게 정리합니다">🧹 미매칭 정리</button>`;
+    const cleanBtn = document.getElementById('btnCleanOrphanBm');
+    if (cleanBtn) cleanBtn.onclick = cleanOrphanBookmarks;
+  } else {
+    loadInfo.textContent = `${fmtDate(localStartDate)} ~ ${fmtDate(localEndDate)} (${targetDates.length}일치) · 브라우저 북마크 ${totalBm}건 전체 매칭`;
+  }
 
   // 기본 제목 자동 채우기 (비어있거나 자동 생성 패턴일 때)
   const titleEl = document.getElementById('pubTitleInput');
@@ -511,6 +523,42 @@ async function loadLocalStarredItems() {
     titleEl.dataset.auto = '1';
   }
   render();
+}
+
+async function cleanOrphanBookmarks() {
+  loadBookmarks();
+  if (!bookmarks.size || !availableDates.length) return;
+  showToast('전체 보관 일자에서 미매칭 북마크를 확인 중...');
+  await Promise.all(availableDates.map(async d => {
+    if (dailyCache.has(d)) return;
+    try {
+      const obj = await fetchJson(`./data/${d}.json`);
+      dailyCache.set(d, obj);
+    } catch (e) {
+      dailyCache.set(d, { date: d, items: [] });
+    }
+  }));
+  const allValidKeys = new Set();
+  for (const d of availableDates) {
+    const obj = dailyCache.get(d);
+    const items = (obj && Array.isArray(obj.items)) ? obj.items : [];
+    for (const it of items) {
+      const k = it.url || it.title;
+      if (k) allValidKeys.add(k);
+    }
+  }
+  const orphans = [...bookmarks].filter(k => !allValidKeys.has(k));
+  if (!orphans.length) {
+    showToast('미매칭(삭제된 기사) 북마크가 없습니다. 나머지 북마크는 [전체] 기간을 선택하면 보입니다.');
+    return;
+  }
+  if (!confirm(`전체 보관 일자(${availableDates.length}일치)에서 찾을 수 없는 북마크 ${orphans.length}건을 정리할까요?\n(다른 날짜에 존재하는 유효 북마크는 유지됩니다.)`)) {
+    return;
+  }
+  orphans.forEach(k => bookmarks.delete(k));
+  saveBookmarks();
+  showToast(`미매칭 북마크 ${orphans.length}건을 정리했습니다.`);
+  await loadLocalStarredItems();
 }
 
 async function loadPublishedWeeks() {
@@ -596,11 +644,11 @@ function render() {
   // Subheader
   const sub = document.getElementById('subHeader');
   if (activeMode === 'local') {
-    sub.textContent = `내 브라우저 별표(★) 실시간 모음 · ${fmtDate(localStartDate)} ~ ${fmtDate(localEndDate)} (${allItems.length}건)`;
+    sub.textContent = `내 브라우저 북마크(★) 실시간 모음 · ${fmtDate(localStartDate)} ~ ${fmtDate(localEndDate)} (${allItems.length}건)`;
   } else if (currentEdition) {
     sub.textContent = `발행된 주간호(공유용) · ${currentEdition.title || currentEdition.week_id} (${allItems.length}건)`;
   } else {
-    sub.textContent = '발행된 주간호가 아직 없습니다. [내 별표 모음]에서 주간호를 발행해 보세요.';
+    sub.textContent = '발행된 주간호가 아직 없습니다. [내 북마크 모음]에서 주간호를 발행해 보세요.';
   }
 
   // KPI Grid
@@ -654,14 +702,14 @@ function render() {
       cardsEl.innerHTML = `
         <div class="empty-box">
           아직 GitHub에 발행된 주간호가 없습니다.<br/>
-          <b>[⭐ 내 별표 모음 (실시간)]</b> 탭에서 일주일간 별표 누른 기사를 확인한 뒤<br/>
+          <b>[⭐ 내 북마크 모음 (실시간)]</b> 탭에서 일주일간 북마크한 기사를 확인한 뒤<br/>
           <b>[💾 주간 확정 JSON 저장]</b> → <code>실행_주간뉴스발행.bat</code>을 실행하면 여기에 표시됩니다.
         </div>`;
     } else if (activeMode === 'local' && !allItems.length) {
       cardsEl.innerHTML = `
         <div class="empty-box">
-          선택한 기간(${esc(fmtDate(localStartDate))} ~ ${esc(fmtDate(localEndDate))})에 별표(★)를 누른 기사가 없습니다.<br/>
-          <a href="./daily-news.html" style="color:var(--accent);font-weight:800;">📰 일간 뉴스 대시보드</a>에서 관심 기사 우측 상단의 ☆ 버튼을 눌러 별표를 추가해 보세요.
+          선택한 기간(${esc(fmtDate(localStartDate))} ~ ${esc(fmtDate(localEndDate))})에 북마크(★)한 기사가 없습니다.<br/>
+          <a href="./daily-news.html" style="color:var(--accent);font-weight:800;">📰 일간 뉴스 대시보드</a>에서 관심 기사 우측 상단의 ☆ 버튼을 눌러 북마크를 추가해 보세요.
         </div>`;
     } else {
       cardsEl.innerHTML = `<div class="empty-box">검색/탭 필터 조건에 맞는 기사가 없습니다.</div>`;
@@ -682,7 +730,7 @@ function render() {
     const dayBadge = d.crawl_date ? `<span class="badge b-day">📅 ${esc(fmtDate(d.crawl_date))}</span>` : '';
     const bmKey = d.url || d.title;
     const bmBtnHtml = activeMode === 'local'
-      ? `<button class="bm-btn" data-bm="${esc(bmKey)}" title="별표 해제" aria-label="별표 해제">★</button>`
+      ? `<button class="bm-btn" data-bm="${esc(bmKey)}" title="북마크 해제" aria-label="북마크 해제">★</button>`
       : '';
     const aiText = String(d.ai_summary || '').trim();
     let summaryHtml = '';
@@ -734,7 +782,7 @@ function render() {
         saveBookmarks();
         localItems = localItems.filter(it => (it.url || it.title) !== k);
         document.getElementById('localCountBadge').textContent = String(localItems.length);
-        showToast('별표가 해제되었습니다.');
+        showToast('북마크가 해제되었습니다.');
         render();
       };
     });
@@ -763,7 +811,7 @@ function buildWeeklyPayload() {
 
 function downloadWeeklyJson() {
   if (!localItems.length) {
-    showToast('저장할 별표 기사가 없습니다.');
+    showToast('저장할 북마크 기사가 없습니다.');
     return;
   }
   const payload = buildWeeklyPayload();
@@ -864,7 +912,7 @@ document.getElementById('endDateSel').onchange = e => {
 document.getElementById('btnReloadLocal').onclick = () => {
   dailyCache.clear();
   loadLocalStarredItems();
-  showToast('최신 별표와 일간 데이터를 새로고침했습니다.');
+  showToast('최신 북마크와 일간 데이터를 새로고침했습니다.');
 };
 document.getElementById('pubTitleInput').addEventListener('input', e => {
   e.target.dataset.auto = '0';
@@ -921,7 +969,7 @@ document.getElementById('sortSelect').onchange = e => { sortBy = e.target.value;
   }
   await Promise.all([loadAvailableDates(), loadPublishedWeeks()]);
   await loadLocalStarredItems();
-  // 발행된 주간호가 있으면 공유용 탭을 기본으로, 없으면 내 별표 모음을 기본으로 열기
+  // 발행된 주간호가 있으면 공유용 탭을 기본으로, 없으면 내 북마크 모음을 기본으로 열기
   const hasUrlWeek = new URLSearchParams(location.search).has('week');
   if (publishedWeeks.length > 0 || hasUrlWeek) {
     setMode('published');
