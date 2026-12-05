@@ -443,6 +443,48 @@
     .chart-box-med { height: 340px; }
     .chart-box-sm { height: 280px; }
 
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 960px) { .two-col-grid { grid-template-columns: 1fr; } }
+
+    .lookup-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 900px) { .lookup-kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .lookup-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .lookup-controls label {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .lookup-controls select {
+      padding: 8px 12px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 700;
+      background: #fff;
+      color: var(--text);
+      min-width: 190px;
+    }
+
     .empty-msg {
       text-align: center;
       padding: 36px 16px;
@@ -518,6 +560,9 @@
       <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview')">
         📊 전체 현황 (당기 vs 누적)
       </button>
+      <button class="tab-btn" data-tab="lookup" onclick="switchTab('lookup')">
+        🔍 국가 · 제품별 조회
+      </button>
       <button class="tab-btn" data-tab="exhausted" onclick="switchTab('exhausted')">
         🔴 소진완료 · 임박 <span class="tab-badge" id="tabBadgeExhausted">0</span>
       </button>
@@ -590,7 +635,114 @@
       </div>
     </section>
 
-    <!-- TAB 2: Exhausted & Risk Watchlist -->
+    <!-- TAB 2: Country / Product Lookup -->
+    <section id="tab-lookup" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">🔍 국가 · 제품별 쿼터 현황 집중 조회</h2>
+            <p class="card-desc">국가와 제품을 조합해 선택하면 당기·누적 소진율, 주간 소진 경과, 분기별 비교를 한눈에 확인할 수 있습니다.</p>
+          </div>
+          <button class="chip" onclick="resetLookup()">선택 초기화</button>
+        </div>
+
+        <div class="lookup-controls">
+          <label>
+            국가
+            <select id="lkCountry" onchange="onLookupChange()"></select>
+          </label>
+          <label>
+            제품
+            <select id="lkProduct" onchange="onLookupChange()"></select>
+          </label>
+        </div>
+
+        <div class="filter-bar" id="lkQuickCountries" style="margin-bottom:0"></div>
+      </div>
+
+      <section class="lookup-kpi-grid">
+        <div class="kpi-card kpi-blue">
+          <div class="kpi-label"><span>선택 대상 당기 소진율</span><span id="lkKpiCount">-</span></div>
+          <div class="kpi-value" id="lkKpiCurrRate">-</div>
+          <div class="kpi-sub" id="lkKpiCurrVol">-</div>
+        </div>
+        <div class="kpi-card kpi-teal">
+          <div class="kpi-label"><span>누적 소진율 (3Q~당기)</span><span id="lkKpiCumSpan">누계</span></div>
+          <div class="kpi-value" id="lkKpiCumRate">-</div>
+          <div class="kpi-sub" id="lkKpiCumVol">-</div>
+        </div>
+        <div class="kpi-card kpi-orange">
+          <div class="kpi-label"><span>당기 잔량 / 통관진행물량</span><span id="lkKpiStatus">-</span></div>
+          <div class="kpi-value" id="lkKpiBalance">-</div>
+          <div class="kpi-sub" id="lkKpiAwaiting">-</div>
+        </div>
+        <div class="kpi-card kpi-red">
+          <div class="kpi-label"><span>소진 현황 · 소진일</span><span id="lkKpiWow">-</span></div>
+          <div class="kpi-value" id="lkKpiExhaust">-</div>
+          <div class="kpi-sub" id="lkKpiExhaustSub">-</div>
+        </div>
+      </section>
+
+      <div class="two-col-grid">
+        <div class="card" style="margin-bottom:0">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="lkLineTitle">주간 소진 경과 추이</h2>
+              <p class="card-desc">기준 분기 내 스냅샷별 소진율(%) 추이 · 회색 점선은 경과율 기준선</p>
+            </div>
+          </div>
+          <div class="chart-box chart-box-med">
+            <canvas id="lookupLineChart"></canvas>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:0">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="lkBarTitle">당기 vs 누적 소진율 비교</h2>
+              <p class="card-desc" id="lkBarDesc">선택 조건에 해당하는 항목별 비교</p>
+            </div>
+          </div>
+          <div class="chart-box chart-box-med">
+            <canvas id="lookupBarChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">조회 결과 상세 테이블</h2>
+            <p class="card-desc" id="lkTableDesc">-</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>품명</th>
+                <th>국가</th>
+                <th class="center">오더번호</th>
+                <th class="center">상태</th>
+                <th class="num">당기 쿼터(MT)</th>
+                <th class="num">전분기 이월</th>
+                <th class="num">당기 소진(MT)</th>
+                <th class="num">당기 잔량(MT)</th>
+                <th>당기 소진율</th>
+                <th class="center">전주 대비</th>
+                <th>누적 소진율(3Q~)</th>
+                <th class="num">통관진행물량</th>
+                <th class="center">소진일</th>
+                <th class="center">마지막 수입일</th>
+              </tr>
+            </thead>
+            <tbody id="lookupTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Exhausted & Risk Watchlist -->
     <section id="tab-exhausted" class="tab-panel">
       <div class="callout">
         <div id="exCalloutText">소진 완료 품목 집계 중...</div>
@@ -765,7 +917,8 @@
     let koreaSelectedProds = new Set();
     let poscoGroupFilter = 'all';
 
-    let charts = { overview: null, exhausted: null, korea: null, posco: null };
+    let charts = { overview: null, lookupLine: null, lookupBar: null, exhausted: null, korea: null, posco: null };
+    const QUICK_COUNTRIES = ['Korea', 'Türkiye', 'Viet Nam', 'India', 'Taiwan', 'Japan', 'China', 'Indonesia', 'Other countries', 'FTA Quota – Other countries'];
 
     const PALETTE = [
       '#1d4ed8', '#dc2626', '#0f766e', '#d97706', '#7c3aed',
@@ -813,6 +966,7 @@
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
       if (tabId === 'overview') renderOverviewChart();
+      if (tabId === 'lookup') renderLookup();
       if (tabId === 'exhausted') renderExhaustedChart();
       if (tabId === 'korea') renderKoreaChart();
       if (tabId === 'posco') renderPoscoChart();
@@ -903,6 +1057,8 @@
       // Render all tabs
       renderOverviewChart();
       renderOverviewTable();
+      initLookupControls();
+      renderLookup();
       renderExhaustedCallout(qMeta, exRows, effRows, warnRows);
       renderExhaustedChart();
       renderExhaustedTable();
@@ -1072,7 +1228,268 @@
       }).join('');
     }
 
-    // --- TAB 2: Exhausted & Risk ---
+    // --- TAB 2: Country / Product Lookup ---
+    function getSeriesForKey(q, prodCode, country) {
+      const idxMap = DATA.historyIndex || {};
+      const key = `${q}|${prodCode}|${country}`;
+      const pts = idxMap[key] || [];
+      return pts.map(([dIdx, rate]) => ({ date: DATA.snapshotDates[dIdx], rate }));
+    }
+
+    function getWowForRow(q, r) {
+      const pts = getSeriesForKey(q, r.product_code, r.country);
+      if (pts.length < 2) return null;
+      return pts[pts.length - 1].rate - pts[pts.length - 2].rate;
+    }
+
+    function initLookupControls() {
+      const rows = getEnrichedQuarterRecords(selectedQuarter);
+      const cSel = document.getElementById('lkCountry');
+      const pSel = document.getElementById('lkProduct');
+      const prevC = cSel.value;
+      const prevP = pSel.value;
+
+      const countries = [...new Set(rows.map(r => r.country))].sort((a, b) => a.localeCompare(b));
+      cSel.innerHTML = '<option value="">전체 국가</option>' +
+        countries.map(c => `<option value="${c}">${c === 'Korea' ? '🇰🇷 Korea' : c}</option>`).join('');
+      cSel.value = prevC || 'Korea';
+
+      const prods = [...new Map(rows.map(r => [r.product_code, r])).values()].sort((a, b) => a.sort_idx - b.sort_idx);
+      pSel.innerHTML = '<option value="">전체 제품</option>' +
+        prods.map(p => `<option value="${p.product_code}">${p.product_label}</option>`).join('');
+      pSel.value = prevP || '';
+
+      renderQuickCountryChips();
+    }
+
+    function renderQuickCountryChips() {
+      const curC = document.getElementById('lkCountry').value;
+      const wrap = document.getElementById('lkQuickCountries');
+      wrap.innerHTML = '<span style="font-size:12px;font-weight:700;color:var(--light);margin-right:4px">주요 국가 빠른 선택:</span>' +
+        QUICK_COUNTRIES.map(c => {
+          const act = curC === c ? 'active' : '';
+          const label = c === 'Korea' ? '🇰🇷 Korea' : c === 'FTA Quota – Other countries' ? 'FTA 기타국' : c;
+          return `<button class="chip ${act}" onclick="pickQuickCountry('${c.replace(/'/g, "\\'")}')">${label}</button>`;
+        }).join('');
+    }
+
+    function pickQuickCountry(c) {
+      document.getElementById('lkCountry').value = c;
+      onLookupChange();
+    }
+
+    function resetLookup() {
+      document.getElementById('lkCountry').value = '';
+      document.getElementById('lkProduct').value = '';
+      onLookupChange();
+    }
+
+    function onLookupChange() {
+      renderQuickCountryChips();
+      renderLookup();
+    }
+
+    function renderLookup() {
+      const qMeta = getQuarterMeta(selectedQuarter);
+      const selC = document.getElementById('lkCountry').value;
+      const selP = document.getElementById('lkProduct').value;
+
+      let rows = getEnrichedQuarterRecords(selectedQuarter);
+      if (selC) rows = rows.filter(r => r.country === selC);
+      if (selP) rows = rows.filter(r => r.product_code === selP);
+      rows.sort((a, b) => (a.sort_idx - b.sort_idx) || (b.rate - a.rate));
+
+      const isSingle = rows.length === 1;
+      const totAmt = rows.reduce((s, r) => s + r.amount, 0);
+      const totUsed = rows.reduce((s, r) => s + r.used, 0);
+      const totBal = rows.reduce((s, r) => s + r.balance, 0);
+      const totAwait = rows.reduce((s, r) => s + r.awaiting, 0);
+      const totCumInit = rows.reduce((s, r) => s + r.cum_initial, 0);
+      const totCumUsed = rows.reduce((s, r) => s + r.cum_used, 0);
+      const currRate = totAmt > 0 ? (totUsed / totAmt * 100) : 0;
+      const cumRate = totCumInit > 0 ? (totCumUsed / totCumInit * 100) : 0;
+      const exCnt = rows.filter(r => r.status === 'exhausted').length;
+
+      document.getElementById('lkKpiCount').textContent = `${rows.length}개 쿼터`;
+      document.getElementById('lkKpiCurrRate').textContent = rows.length ? fmtPct(currRate) : '-';
+      document.getElementById('lkKpiCurrVol').textContent = rows.length ? `${fmtNum(totUsed)} / ${fmtNum(totAmt)} MT` : '해당 조합 개별쿼터 없음';
+
+      document.getElementById('lkKpiCumSpan').textContent = `${DATA.quarters[0].quarter}~${selectedQuarter}`;
+      document.getElementById('lkKpiCumRate').textContent = rows.length ? fmtPct(cumRate) : '-';
+      document.getElementById('lkKpiCumVol').textContent = rows.length ? `${fmtNum(totCumUsed)} / ${fmtNum(totCumInit)} MT` : '-';
+
+      document.getElementById('lkKpiStatus').innerHTML = isSingle ? statusBadge(rows[0].status) : `경과율 ${qMeta.time_pct}%`;
+      document.getElementById('lkKpiBalance').textContent = rows.length ? `${fmtNum(totBal)} MT` : '-';
+      document.getElementById('lkKpiAwaiting').textContent = rows.length ? `통관진행물량 ${fmtNum(totAwait)} MT` : '-';
+
+      if (isSingle) {
+        const r0 = rows[0];
+        const wow = getWowForRow(selectedQuarter, r0);
+        document.getElementById('lkKpiWow').innerHTML = `WoW ${wowBadge(wow)}`;
+        document.getElementById('lkKpiExhaust').textContent = r0.exhaustion_date || (r0.status === 'exhausted' ? '소진완료' : '진행중');
+        document.getElementById('lkKpiExhaustSub').textContent = r0.exhaustion_date
+          ? `오픈 ${r0.days_to_exhaust || '-'}일 만에 소진 · 마지막 수입 ${r0.last_import_date || '-'}`
+          : `마지막 수입일: ${r0.last_import_date || '-'} · 오더 ${r0.order_no}`;
+      } else {
+        document.getElementById('lkKpiWow').textContent = `전체 ${rows.length}건 중`;
+        document.getElementById('lkKpiExhaust').textContent = `소진 ${exCnt}건`;
+        document.getElementById('lkKpiExhaustSub').textContent =
+          `가소진 ${rows.filter(r => r.status === 'effective').length}건 · 임박 ${rows.filter(r => r.status === 'warning').length}건`;
+      }
+
+      // Line chart: weekly progression for top 8 matching items
+      const chartRows = [...rows].sort((a, b) => b.rate - a.rate).slice(0, 8);
+      const dateSet = new Set();
+      const seriesList = chartRows.map(r => {
+        const pts = getSeriesForKey(selectedQuarter, r.product_code, r.country);
+        pts.forEach(p => dateSet.add(p.date));
+        return { r, pts };
+      });
+      const dates = [...dateSet].sort();
+
+      const lineDatasets = seriesList.map(({ r, pts }, idx) => {
+        const byD = new Map(pts.map(p => [p.date, p.rate]));
+        const lbl = selC && !selP ? r.product_label : (!selC && selP ? r.country : `${r.product_label} · ${r.country}`);
+        return {
+          label: lbl,
+          data: dates.map(d => byD.has(d) ? byD.get(d) : null),
+          borderColor: PALETTE[idx % PALETTE.length],
+          backgroundColor: PALETTE[idx % PALETTE.length],
+          tension: 0.2,
+          borderWidth: 2.3,
+          pointRadius: 3.5,
+          spanGaps: true,
+        };
+      });
+      if (dates.length) {
+        lineDatasets.push({
+          label: '균등 소진 기준선 (경과율)',
+          data: computeTimePaceSeries(dates, qMeta),
+          borderColor: '#94a3b8',
+          borderDash: [6, 5],
+          borderWidth: 1.7,
+          pointRadius: 0,
+          fill: false,
+        });
+      }
+
+      document.getElementById('lkLineTitle').textContent =
+        `${selC || '전체 국가'} × ${selP ? (rows[0]?.product_label || selP) : '전체 제품'} 주간 소진 경과`;
+
+      if (charts.lookupLine) charts.lookupLine.destroy();
+      charts.lookupLine = new Chart(document.getElementById('lookupLineChart'), {
+        type: 'line',
+        data: { labels: dates, datasets: lineDatasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: { min: 0, max: 105, ticks: { callback: v => v + '%' } },
+            x: { grid: { color: '#f1f5f9' } }
+          },
+          plugins: {
+            legend: { position: 'bottom' },
+            tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.raw}%` } }
+          }
+        }
+      });
+
+      // Bar chart: if single country+product -> quarterly comparison (3Q, 4Q, ..., 누적); else item breakdown
+      if (charts.lookupBar) charts.lookupBar.destroy();
+      if (isSingle) {
+        const r0 = rows[0];
+        const qMatches = DATA.quarters.map(qm => {
+          const m = DATA.records.find(x => x.quarter === qm.quarter && x.product_code === r0.product_code && x.country === r0.country);
+          return { label: qm.quarter, rate: m ? m.rate : 0, used: m ? m.used : 0, amt: m ? m.amount : 0 };
+        });
+        qMatches.push({ label: '누적(3Q~)', rate: r0.cum_rate, used: r0.cum_used, amt: r0.cum_initial });
+
+        document.getElementById('lkBarTitle').textContent = `${r0.country} · ${r0.product_label} 분기별 & 누적 비교`;
+        document.getElementById('lkBarDesc').textContent = 'TRQ 연도(3Q~2Q) 분기별 소진율 및 누적 소진율';
+
+        charts.lookupBar = new Chart(document.getElementById('lookupBarChart'), {
+          type: 'bar',
+          data: {
+            labels: qMatches.map(x => x.label),
+            datasets: [{
+              label: '소진율 (%)',
+              data: qMatches.map(x => x.rate),
+              backgroundColor: qMatches.map((x, i) => i === qMatches.length - 1 ? '#0d9488' : barColor(x.rate, x.rate >= 100 ? 'exhausted' : 'normal')),
+              borderRadius: 6,
+              maxBarThickness: 56,
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { y: { min: 0, max: 110, ticks: { callback: v => v + '%' } } },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: ctx => {
+                    const it = qMatches[ctx.dataIndex];
+                    return `소진율 ${it.rate}% (${fmtNum(it.used)} / ${fmtNum(it.amt)} MT)`;
+                  }
+                }
+              }
+            }
+          }
+        });
+      } else {
+        const topBar = rows.slice(0, 12);
+        document.getElementById('lkBarTitle').textContent = '항목별 당기 vs 누적 소진율 비교 (상위 12건)';
+        document.getElementById('lkBarDesc').textContent = `${selectedQuarter} 당기 소진율(파랑) vs 누적 소진율(청록)`;
+        charts.lookupBar = new Chart(document.getElementById('lookupBarChart'), {
+          type: 'bar',
+          data: {
+            labels: topBar.map(r => selC && !selP ? r.product_label : (!selC && selP ? r.country : `${r.product_code}·${r.country}`)),
+            datasets: [
+              { label: `당기 (${selectedQuarter})`, data: topBar.map(r => r.rate), backgroundColor: '#2563eb', borderRadius: 4 },
+              { label: '누적 (3Q~)', data: topBar.map(r => r.cum_rate), backgroundColor: '#0d9488', borderRadius: 4 }
+            ]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { x: { min: 0, max: 110, ticks: { callback: v => v + '%' } }, y: { grid: { display: false } } },
+            plugins: { legend: { position: 'top' } }
+          }
+        });
+      }
+
+      // Detail Table
+      document.getElementById('lkTableDesc').textContent =
+        `조회 조건: ${selC || '전체 국가'} / ${selP || '전체 제품'} · 총 ${rows.length}건`;
+      const tbody = document.getElementById('lookupTbody');
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="14" class="empty-msg">해당 국가는 선택한 품목의 개별쿼터(CSQ)가 없습니다. 상단에서 <strong>Other countries</strong> 또는 <strong>FTA Quota – Other countries</strong>를 선택해 공용쿼터를 확인하세요.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = rows.map(r => {
+        const wow = getWowForRow(selectedQuarter, r);
+        const rowCls = r.status === 'exhausted' ? 'row-exhausted' : r.status === 'effective' ? 'row-effective' : r.status === 'warning' ? 'row-warning' : '';
+        return `<tr class="${rowCls}">
+          <td><strong>${r.product_label}</strong></td>
+          <td>${r.country === 'Korea' ? '🇰🇷 Korea' : r.country}</td>
+          <td class="center">${r.order_no}</td>
+          <td class="center">${statusBadge(r.status)}</td>
+          <td class="num">${fmtNum(r.amount)}</td>
+          <td class="num">${fmtNum(r.carryover)}</td>
+          <td class="num">${fmtNum(r.used)}</td>
+          <td class="num">${fmtNum(r.balance)}</td>
+          <td>${barHtml(r.rate, r.status)}</td>
+          <td class="center">${wowBadge(wow)}</td>
+          <td>${barHtml(r.cum_rate, r.cum_rate >= 100 ? 'exhausted' : r.cum_rate >= 85 ? 'warning' : 'normal')}</td>
+          <td class="num">${r.awaiting > 0 ? `<strong style="color:var(--orange)">${fmtNum(r.awaiting)}</strong>` : '0'}</td>
+          <td class="center">${r.exhaustion_date ? `<strong style="color:var(--red)">${r.exhaustion_date}</strong>` : '-'}</td>
+          <td class="center">${r.last_import_date || '-'}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    // --- TAB 3: Exhausted & Risk ---
     function renderExhaustedCallout(qMeta, exRows, effRows, warnRows) {
       document.getElementById('exCalloutText').innerHTML =
         `<strong>${selectedQuarter} 기준 소진 완료 ${exRows.length}건</strong> · 가소진(통관대기 초과) <strong>${effRows.length}건</strong> · 소진임박(≥85%) <strong>${warnRows.length}건</strong>`;
